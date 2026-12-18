@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تحدي الفرق الكبير - الصف الأول الإعدادي - أ/ عبد الرحمن عبد الله</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%);
+            --card-bg: #111827;
+            --text-main: #f9fafb;
+            --text-muted: #a5b4fc;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --option-bg: #1f2937;
+            --option-border: #374151;
+            --status-bg: #182234;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            --header-gradient: linear-gradient(90deg, #818cf8, #38bdf8);
+        }
+
+        body.theme-vibrant {
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-main: #1e1b4b;
+            --text-muted: #4338ca;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --option-bg: #f8faff;
+            --option-border: #c7d2fe;
+            --status-bg: #eef2ff;
+            --shadow: 0 10px 25px rgba(79, 70, 229, 0.15);
+            --header-gradient: linear-gradient(90deg, #4f46e5, #06b6d4);
+        }
+
+        body.theme-light {
+            --bg-gradient: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --option-bg: #ffffff;
+            --option-border: #e2e8f0;
+            --status-bg: #f1f5f9;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --header-gradient: linear-gradient(90deg, #2563eb, #3b82f6);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .ltr-inline { direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 700; padding: 0 2px; }
+        .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.85em; line-height: 1.1; margin: 0 2px; }
+        .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+        .frac > span:last-child { padding: 0 3px; }
+
+        .poem-box { background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(129, 140, 248, 0.35); border-radius: 8px; padding: 6px 10px; margin: 6px 0; text-align: center; color: #fbbf24; font-weight: 700; font-size: 0.88rem; line-height: 1.65; }
+        body.theme-vibrant .poem-box, body.theme-light .poem-box { color: #3730a3; }
+        .quran-phrase { color: #fbbf24; font-weight: 800; }
+        body.theme-vibrant .quran-phrase, body.theme-light .quran-phrase { color: #047857; }
+
+        .container { width: 100%; max-width: 680px; background: var(--card-bg); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); position: relative; border: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; justify-content: space-between; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
+        .designer-mini { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; background: var(--status-bg); padding: 3px 9px; border-radius: 20px; border: 1px solid var(--option-border); }
+        .theme-switcher { display: flex; gap: 3px; background: var(--status-bg); padding: 3px; border-radius: 20px; border: 1px solid var(--option-border); }
+        .theme-btn { border: none; background: none; font-size: 0.7rem; padding: 2px 7px; border-radius: 15px; cursor: pointer; color: var(--text-muted); font-weight: 700; }
+        .theme-btn.active { background: var(--primary); color: #ffffff; }
+
+        header { text-align: center; border-bottom: 1px dashed var(--option-border); padding-bottom: 6px; margin-bottom: 8px; }
+        header h1 { background: var(--header-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.22rem; font-weight: 800; }
+
+        .subject-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+        .subject-btn { background: var(--card-bg); border: 2px solid var(--option-border); color: var(--text-main); padding: 8px 4px; border-radius: 11px; font-size: 0.82rem; font-weight: 800; cursor: pointer; transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .subject-btn span.sub-icon { font-size: 1.15rem; }
+        .subject-btn.active { border-color: var(--primary); background: rgba(99, 102, 241, 0.18); color: #38bdf8; box-shadow: 0 3px 10px rgba(99, 102, 241, 0.25); }
+        body.theme-vibrant .subject-btn.active, body.theme-light .subject-btn.active { color: var(--primary); }
+
+        .form-group { background: var(--status-bg); padding: 12px; border-radius: 14px; border: 1px solid var(--option-border); text-align: center; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 0.88rem; color: var(--text-main); }
+        .text-input, .members-input { width: 100%; max-width: 420px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--primary); background: var(--card-bg); color: var(--text-main); font-size: 0.9rem; text-align: center; font-weight: bold; outline: none; margin-bottom: 8px; }
+        .members-input { min-height: 48px; resize: none; font-size: 0.84rem; line-height: 1.4; }
+        .rules-card { background: rgba(99, 102, 241, 0.1); border: 1px solid var(--primary); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; text-align: right; line-height: 1.45; font-size: 0.8rem; }
+        .btn-primary { background: var(--primary); color: #fff; border: none; padding: 10px 22px; border-radius: 12px; font-size: 0.96rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35); width: 100%; max-width: 310px; }
+
+        .status-bar { display: flex; justify-content: space-between; align-items: center; background: var(--status-bg); padding: 6px 10px; border-radius: 10px; margin-bottom: 6px; font-weight: 800; font-size: 0.8rem; border: 1px solid var(--option-border); }
+        .badge-team { color: #38bdf8; max-width: 95px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .badge-score { color: #10b981; }
+        .badge-timer { color: #f59e0b; font-family: monospace; font-size: 0.9rem; }
+        .badge-timer.danger { color: #ef4444; animation: pulse 0.8s infinite; }
+        .badge-timer.frozen { color: #38bdf8; }
+        .badge-qnum { color: #a5b4fc; }
+
+        .powerups-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 7px; }
+        .powerups-bar.with-calc { grid-template-columns: repeat(4, 1fr); }
+        .power-btn { background: var(--option-bg); border: 1px solid var(--primary); color: var(--text-main); padding: 5px 3px; border-radius: 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: center; white-space: nowrap; }
+        .power-btn.calc-open-btn { background: #1e3a8a; border-color: #38bdf8; color: #e0f2fe; }
+        .power-btn:disabled { opacity: 0.38; cursor: not-allowed; border-color: var(--option-border); }
+        .power-btn.active-double { background: #b45309; color: #fff; border-color: #fbbf24; }
+
+        .progress-bar { width: 100%; height: 4px; background: var(--option-border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+
+        .question-box { font-size: 0.92rem; line-height: 1.55; margin-bottom: 8px; color: var(--text-main); background: var(--status-bg); padding: 9px 12px; border-radius: 10px; border-right: 4px solid var(--primary); font-weight: 700; }
+        .question-box.en-mode { direction: ltr; text-align: left; border-right: none; border-left: 4px solid var(--primary); }
+        .svg-diagram { display: block; margin: 8px auto 2px; max-width: 260px; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--option-border); border-radius: 10px; padding: 5px; }
+
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 8px; }
+        .options-grid.en-mode { direction: ltr; }
+        .option-btn { background: var(--option-bg); border: 1.5px solid var(--option-border); color: var(--text-main); border-radius: 9px; padding: 8px 10px; font-size: 0.86rem; cursor: pointer; text-align: right; font-weight: 600; display: flex; align-items: center; gap: 8px; line-height: 1.35; }
+        .options-grid.en-mode .option-btn { direction: ltr; text-align: left; }
+        .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--status-bg); }
+        .option-btn.hidden-opt { visibility: hidden; pointer-events: none; }
+        .option-letter { background: var(--status-bg); border: 1px solid var(--option-border); color: var(--primary); width: 22px; height: 22px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 0.78rem; flex-shrink: 0; }
+        .option-btn.correct { background: #064e3b !important; border-color: #10b981 !important; color: #ecfdf5 !important; }
+        .option-btn.wrong { background: #7f1d1d !important; border-color: #ef4444 !important; color: #fef2f2 !important; animation: shake 0.3s; }
+
+        .bottom-controls { display: flex; flex-direction: column; gap: 5px; }
+        .feedback-banner { display: none; padding: 6px 8px; border-radius: 8px; font-weight: bold; text-align: center; font-size: 0.8rem; }
+        .btn-next { background: #059669; color: #ffffff; border: none; padding: 9px; border-radius: 9px; width: 100%; font-size: 0.92rem; font-weight: bold; cursor: pointer; display: none; }
+        .designer-footer { margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--option-border); text-align: center; font-size: 0.75rem; color: var(--text-muted); font-weight: bold; }
+
+        /* شاشة البدء التمهيدية */
+        .intro-overlay { display: none; position: fixed; inset: 0; background: rgba(7, 11, 22, 0.95); z-index: 3000; align-items: center; justify-content: center; padding: 18px; }
+        .intro-card { width: 100%; max-width: 440px; background: linear-gradient(145deg, #111827, #1e1b4b); border: 2px solid #38bdf8; border-radius: 22px; padding: 26px 20px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75); }
+        .intro-subject { font-size: 0.92rem; color: #fbbf24; font-weight: 800; margin-bottom: 10px; }
+        .intro-loading { font-size: 1.65rem; font-weight: 900; color: #38bdf8; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; }
+        .dots span { display: inline-block; animation: dotBlink 1.2s infinite; }
+        .dots span:nth-child(2) { animation-delay: 0.25s; }
+        .dots span:nth-child(3) { animation-delay: 0.5s; }
+        .intro-advice { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 14px; padding: 12px 14px; color: #ecfdf5; font-size: 0.95rem; line-height: 1.65; font-weight: 700; }
+        .intro-countdown { margin-top: 12px; font-size: 0.78rem; color: #a5b4fc; font-weight: 700; }
+
+        /* عجلة الحظ (3 اختيارات فقط) */
+        .wheel-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 2500; align-items: center; justify-content: center; padding: 14px; }
+        .wheel-modal-card { width: 100%; max-width: 400px; background: linear-gradient(145deg, #0f172a, #1e1b4b); border: 2.5px solid #fbbf24; border-radius: 20px; padding: 16px; text-align: center; color: #fff; }
+        .quiz-wheel-wrap { position: relative; width: 245px; height: 245px; margin: 10px auto 12px; display: flex; align-items: center; justify-content: center; }
+        .quiz-wheel-pointer { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 24px solid #ef4444; z-index: 10; }
+        canvas#quizWheelCanvas { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #f59e0b; }
+        .quiz-wheel-center { position: absolute; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: 2px solid #fff; font-weight: 900; font-size: 0.85rem; cursor: pointer; z-index: 5; }
+        .wheel-result-banner { min-height: 36px; font-size: 1.05rem; font-weight: 900; color: #34d399; margin-bottom: 10px; }
+
+        /* الآلة الحاسبة بالكسور الحقيقية */
+        .calculator-modal { display: none; position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); width: 345px; max-width: 96vw; background: var(--card-bg); border: 2px solid #38bdf8; border-radius: 18px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.88); z-index: 1000; padding: 10px 12px; }
+        .calc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: bold; font-size: 0.84rem; color: #38bdf8; cursor: move; }
+        .calc-close { background: #7f1d1d; color: #fecaca; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+        .calc-display-wrap { background: var(--status-bg); border: 1.5px solid var(--option-border); border-radius: 10px; margin-bottom: 6px; padding: 5px 10px; direction: ltr; }
+        .calc-history { font-size: 0.72rem; color: var(--text-muted); font-family: monospace; min-height: 14px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .calc-expr-visual { min-height: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 1.05rem; font-weight: 800; color: var(--text-main); overflow-x: auto; }
+        .calc-tok { padding: 2px 5px; border-radius: 6px; background: rgba(99, 102, 241, 0.14); border: 1px solid transparent; cursor: pointer; }
+        .calc-tok.active-tok { border-color: #fbbf24; background: rgba(251, 191, 36, 0.22); }
+        .calc-frac-inline { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; font-size: 0.82rem; padding: 0 3px; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.45); cursor: pointer; }
+        .calc-frac-inline.active-tok { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25); }
+        .calc-frac-inline .n { border-bottom: 1.5px solid currentColor; padding: 0 4px; min-width: 16px; text-align: center; }
+        .calc-frac-inline .d { padding: 0 4px; min-width: 16px; text-align: center; }
+        .calc-result-line { font-size: 1.15rem; font-weight: 900; font-family: monospace; color: #34d399; text-align: right; min-height: 24px; margin-top: 2px; }
+        .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; direction: ltr; }
+        .calc-btn { padding: 8px 0; font-size: 0.95rem; font-weight: bold; border-radius: 8px; border: 1px solid var(--option-border); background: var(--status-bg); color: var(--text-main); cursor: pointer; }
+        .calc-btn:active { transform: scale(0.95); }
+        .calc-btn.op { background: #312e81; color: #c7d2fe; font-size: 1.05rem; }
+        .calc-btn.sci { background: #0f766e; color: #ccfbf1; font-size: 0.82rem; }
+        .calc-btn.sd-btn { background: #1d4ed8; color: #dbeafe; font-size: 0.82rem; }
+        .calc-btn.eq { background: #059669; color: white; font-size: 1.15rem; }
+        .calc-btn.clear { background: #991b1b; color: #fee2e2; }
+
+        .end-screen { display: none; text-align: center; }
+        .luxury-cert { background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%); border: 3px solid #f59e0b; border-radius: 18px; padding: 14px 12px; margin-bottom: 10px; color: #f8fafc; position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+        .cert-inner-border { border: 1px dashed rgba(245, 158, 11, 0.5); border-radius: 12px; padding: 10px; }
+        .cert-game-title { color: #fbbf24; font-size: 1.05rem; font-weight: 900; margin-bottom: 3px; }
+        .cert-sub { font-size: 0.74rem; color: #94a3b8; margin-bottom: 7px; }
+        .cert-team-box { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; padding: 7px 9px; margin-bottom: 7px; }
+        .cert-team-name { font-size: 1.25rem; font-weight: 900; color: #38bdf8; }
+        .cert-members { font-size: 0.78rem; color: #e2e8f0; margin-top: 3px; line-height: 1.35; }
+        .final-score { font-size: 1.65rem; font-weight: 900; color: #34d399; margin: 3px 0; }
+        .cert-stats { font-size: 0.78rem; color: #cbd5e1; margin-bottom: 7px; }
+        .cert-supervision { border-top: 1px solid rgba(245, 158, 11, 0.35); padding-top: 6px; margin-top: 4px; }
+        .cert-supervision-label { font-size: 0.68rem; color: #fbbf24; font-weight: bold; }
+        .cert-supervision-name { font-size: 0.88rem; font-weight: 800; color: #ffffff; margin-top: 1px; }
+        .end-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+        .btn-share { padding: 9px 6px; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; font-size: 0.76rem; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .btn-whatsapp-img { background: linear-gradient(135deg, #25d366, #128c7e); }
+        .btn-download-img { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .btn-restart-home { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .share-hint { font-size: 0.74rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+
+        .mistakes-review-box { margin-top: 12px; text-align: right; background: var(--status-bg); border: 1.5px solid var(--option-border); border-radius: 14px; padding: 10px 12px; }
+        .mistakes-header { font-size: 0.92rem; font-weight: 800; color: #f87171; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; border-bottom: 1px dashed var(--option-border); padding-bottom: 6px; }
+        .mistakes-header.all-correct { color: #10b981; border-bottom: none; margin-bottom: 0; padding-bottom: 0; justify-content: center; }
+        .mistakes-list { max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-left: 3px; }
+        .mistake-card { background: var(--card-bg); border: 1px solid var(--option-border); border-right: 4px solid #ef4444; border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.45; }
+        .mistake-q { font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+        .mistake-q.en-mode { direction: ltr; text-align: left; }
+        .mistake-user { color: #f87171; background: rgba(239, 68, 68, 0.12); padding: 4px 8px; border-radius: 6px; margin-bottom: 4px; font-weight: 600; }
+        .mistake-correct { color: #10b981; background: rgba(16, 185, 129, 0.12); padding: 4px 8px; border-radius: 6px; margin-bottom: 4px; font-weight: 700; }
+        .mistake-steps { color: var(--text-muted); font-size: 0.76rem; background: rgba(99, 102, 241, 0.08); padding: 5px 8px; border-radius: 6px; border-right: 2px solid var(--primary); }
+        .hidden { display: none !important; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+        @keyframes dotBlink { 0%, 20% { opacity: 0.15; } 50% { opacity: 1; } 100% { opacity: 0.15; } }
+    </style>
+</head>
+<body class="theme-dark">
+    <div class="container">
+        <div>
+            <div class="top-bar">
+                <span class="designer-mini">أ/ عبد الرحمن عبد الله</span>
+                <div class="theme-switcher">
+                    <button class="theme-btn" id="btn-theme-vibrant" onclick="setTheme('vibrant')">ملون</button>
+                    <button class="theme-btn" id="btn-theme-light" onclick="setTheme('light')">أبيض</button>
+                    <button class="theme-btn active" id="btn-theme-dark" onclick="setTheme('dark')">داكن</button>
+                </div>
+            </div>
+
+            <div id="start-screen">
+                <header><h1>🏆 تحدي الفرق الكبير - الصف الأول الإعدادي</h1></header>
+                <div class="form-group">
+                    <label>📚 اختر المادة الدراسية:</label>
+                    <div class="subject-grid">
+                        <button type="button" class="subject-btn active" id="sub-btn-math" onclick="selectSubject('math')"><span class="sub-icon">📐</span><span>الرياضيات</span></button>
+                        <button type="button" class="subject-btn" id="sub-btn-arabic" onclick="selectSubject('arabic')"><span class="sub-icon">📖</span><span>اللغة العربية</span></button>
+                        <button type="button" class="subject-btn" id="sub-btn-english" onclick="selectSubject('english')"><span class="sub-icon">🔤</span><span>اللغة الإنجليزية</span></button>
+                        <button type="button" class="subject-btn" id="sub-btn-social" onclick="selectSubject('social')"><span class="sub-icon">🌍</span><span>الدراسات</span></button>
+                        <button type="button" class="subject-btn" id="sub-btn-religion" onclick="selectSubject('religion')"><span class="sub-icon">🕌</span><span>التربية الدينية</span></button>
+                        <button type="button" class="subject-btn" id="sub-btn-science" onclick="selectSubject('science')"><span class="sub-icon">🧪</span><span>العلوم</span></button>
+                    </div>
+                    <label for="team-name-input">🛡️ اسم الفريق / الطالب:</label>
+                    <input type="text" id="team-name-input" class="text-input" placeholder="مثال: أبطال التفوق / أحمد محمد">
+                    <label for="team-members-input">👥 أسماء أعضاء الفريق (أو الفصل):</label>
+                    <textarea id="team-members-input" class="members-input" placeholder="اكتب أسماء الطلاب المشاركين أو الصف الدراسي..."></textarea>
+                    <div class="rules-card" id="rules-card"></div>
+                    <button class="btn-primary" onclick="startQuiz()">🚀 ابدأ التحدي الآن</button>
+                </div>
+            </div>
+
+            <div id="quiz-screen" class="hidden">
+                <div class="status-bar">
+                    <span class="badge-team">🛡️ <span id="display-team-name">الفريق</span></span>
+                    <span class="badge-qnum">📌 <span id="q-counter">1/10</span></span>
+                    <span class="badge-timer" id="timer-display">⏱️ 10:00</span>
+                    <span class="badge-score">🏆 <span id="score-val">0</span></span>
+                </div>
+                <div class="powerups-bar" id="powerups-bar">
+                    <button class="power-btn" id="btn-5050" onclick="use5050()">✂️ حذف إجابتين</button>
+                    <button class="power-btn" id="btn-freeze" onclick="useFreeze()">❄️ تجميد دقيقة</button>
+                    <button class="power-btn" id="btn-double" onclick="useDouble()">⚡ ضربة معلم</button>
+                    <button class="power-btn calc-open-btn" id="btn-calc" onclick="toggleCalculator()">🔢 الآلة</button>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <div class="question-box" id="question-text">جارٍ التحميل...</div>
+                <div class="options-grid" id="options-container"></div>
+                <div class="bottom-controls">
+                    <div class="feedback-banner" id="feedback-banner"></div>
+                    <button class="btn-next" id="btn-next" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+                </div>
+            </div>
+
+            <div id="end-screen" class="end-screen">
+                <div class="luxury-cert" id="export-card">
+                    <div class="cert-inner-border">
+                        <div class="cert-game-title" id="cert-game-title">🏆 تحدي الفرق الكبير - الصف الأول الإعدادي</div>
+                        <div class="cert-sub" id="cert-sub-title">شهادة نتيجة اختبار على بداية المنهج</div>
+                        <div class="cert-team-box">
+                            <div class="cert-team-name" id="cert-team-name"></div>
+                            <div class="cert-members" id="cert-team-members"></div>
+                        </div>
+                        <div><span class="final-score" id="final-score-val">0 نقطة</span></div>
+                        <div class="cert-stats" id="stats-summary"></div>
+                        <div class="cert-supervision">
+                            <div class="cert-supervision-label">تحت إشراف وتصميم</div>
+                            <div class="cert-supervision-name">أ/ عبد الرحمن عبد الله &nbsp;•&nbsp; <span class="ltr-inline">01021779644</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="end-actions">
+                    <button class="btn-share btn-whatsapp-img" id="btn-share-img" onclick="handleSmartShare()">📤 مشاركة</button>
+                    <button class="btn-share btn-download-img" onclick="downloadResultImage()">📥 حفظ الصورة</button>
+                    <button class="btn-share btn-restart-home" onclick="backToHome()">🔄 مادة أخرى</button>
+                </div>
+                <div class="share-hint" id="share-hint"></div>
+                <div class="mistakes-review-box" id="mistakes-review-box"></div>
+            </div>
+        </div>
+        <div class="designer-footer">مصمم اللعبة: أ/ عبد الرحمن عبد الله &nbsp;|&nbsp; <span class="ltr-inline">01021779644</span></div>
+    </div>
+
+    <div class="intro-overlay" id="intro-overlay">
+        <div class="intro-card">
+            <div class="intro-subject" id="intro-subject-name">المادة</div>
+            <div class="intro-loading"><span>جاري البدأ</span><span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
+            <div class="intro-advice" id="intro-advice-text"></div>
+            <div class="intro-countdown" id="intro-countdown">تبدأ الأسئلة خلال 4 ثوانٍ...</div>
+        </div>
+    </div>
+
+    <div class="wheel-overlay" id="wheel-overlay">
+        <div class="wheel-modal-card">
+            <div style="font-size:1rem;font-weight:900;color:#fbbf24;">🎡 عجلة الحظ!</div>
+            <div class="quiz-wheel-wrap">
+                <div class="quiz-wheel-pointer"></div>
+                <canvas id="quizWheelCanvas" width="320" height="320"></canvas>
+                <button class="quiz-wheel-center" id="quizWheelCenterBtn" onclick="spinQuizWheel()">لفّ 🎯</button>
+            </div>
+            <div class="wheel-result-banner" id="wheel-result-banner">اضغط على العجلة لتجربة حظك</div>
+            <button class="btn-primary" id="btn-close-wheel" style="display:none;max-width:100%;" onclick="closeQuizWheel()">متابعة التحدي ⬅️</button>
+        </div>
+    </div>
+
+    <div class="calculator-modal" id="calculator-modal">
+        <div class="calc-header" id="calc-drag-header">
+            <span>🔢 آلة الرياضيات (كسر حقيقي + S⇔D)</span>
+            <button class="calc-close" onclick="toggleCalculator()">✖</button>
+        </div>
+        <div class="calc-display-wrap">
+            <div class="calc-history" id="calc-history"></div>
+            <div class="calc-expr-visual" id="calc-expr-visual"></div>
+            <div class="calc-result-line" id="calc-result-line">0</div>
+        </div>
+        <div class="calc-keys">
+            <button class="calc-btn sci" onclick="calcInsertFraction()">■/□ كسر</button>
+            <button class="calc-btn sd-btn" onclick="calcToggleSD()">S⇔D</button>
+            <button class="calc-btn clear" onclick="calcClear()">C</button>
+            <button class="calc-btn op" onclick="calcBackspace()">⌫</button>
+            <button class="calc-btn sci" onclick="calcAddToken('(')">(</button>
+            <button class="calc-btn sci" onclick="calcAddToken(')')">)</button>
+            <button class="calc-btn sci" onclick="calcToggleSign()">+/-</button>
+            <button class="calc-btn op" onclick="calcAddToken('%')">%</button>
+            <button class="calc-btn" onclick="calcAddDigit('7')">7</button>
+            <button class="calc-btn" onclick="calcAddDigit('8')">8</button>
+            <button class="calc-btn" onclick="calcAddDigit('9')">9</button>
+            <button class="calc-btn op" onclick="calcAddToken('/')">÷</button>
+            <button class="calc-btn" onclick="calcAddDigit('4')">4</button>
+            <button class="calc-btn" onclick="calcAddDigit('5')">5</button>
+            <button class="calc-btn" onclick="calcAddDigit('6')">6</button>
+            <button class="calc-btn op" onclick="calcAddToken('*')">×</button>
+            <button class="calc-btn" onclick="calcAddDigit('1')">1</button>
+            <button class="calc-btn" onclick="calcAddDigit('2')">2</button>
+            <button class="calc-btn" onclick="calcAddDigit('3')">3</button>
+            <button class="calc-btn op" onclick="calcAddToken('-')">-</button>
+            <button class="calc-btn" onclick="calcAddDigit('0')">0</button>
+            <button class="calc-btn op" onclick="calcAddDigit('.')">.</button>
+            <button class="calc-btn op" onclick="calcAddToken('+')">+</button>
+            <button class="calc-btn eq" onclick="calcEvaluate()">=</button>
+        </div>
+    </div>
+<script>
+        let audioCtx;
+        function getAudioContext() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            try {
+                const ctx = getAudioContext(); const now = ctx.currentTime;
+                if (type === 'tick') {
+                    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(620, now);
+                    gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                    osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.04);
+                } else if (type === 'correct') {
+                    [659.25, 880].forEach((freq, i) => {
+                        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                        gain.gain.setValueAtTime(0.16, now + i * 0.1); gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.25);
+                        osc.connect(gain); gain.connect(ctx.destination); osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    [160, 120].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        gain.gain.setValueAtTime(0.18, now + idx * 0.12); gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.12);
+                        osc.connect(gain); gain.connect(ctx.destination); osc.start(now + idx * 0.12); osc.stop(now + idx * 0.12 + 0.12);
+                    });
+                } else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        gain.gain.setValueAtTime(0.14, now + idx * 0.1); gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+                        osc.connect(gain); gain.connect(ctx.destination); osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.35);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        const africaMapSVG = `<svg class="svg-diagram" viewBox="0 0 260 220" aria-label="خريطة إفريقيا"><rect x="0" y="0" width="260" height="220" rx="8" fill="#0c192c"/><line x1="5" y1="56" x2="255" y2="56" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,3"/><text x="14" y="52" fill="#94a3b8" font-size="8">مدار السرطان</text><line x1="5" y1="112" x2="255" y2="112" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4,2"/><text x="14" y="108" fill="#38bdf8" font-size="8">دائرة الاستواء</text><path d="M58,28 L102,24 L125,36 L158,38 L166,44 L184,78 L212,86 L195,116 L176,144 L158,184 L132,196 L116,174 L108,134 L82,102 L42,98 L28,74 L42,42 Z" fill="#1e293b" stroke="#818cf8" stroke-width="1.6"/><path d="M196,146 L208,142 L204,174 L192,176 Z" fill="#334155" stroke="#818cf8" stroke-width="1.3"/><path d="M46,35 Q72,28 96,28" stroke="#ef4444" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="178" cy="84" rx="13" ry="10" fill="rgba(245, 158, 11, 0.45)" stroke="#f59e0b" stroke-width="1.2"/><path d="M112,116 Q132,106 144,122" stroke="#38bdf8" stroke-width="2" fill="none"/><circle cx="132" cy="117" r="8" fill="#6366f1"/><text x="132" y="120" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">1</text><circle cx="72" cy="39" r="8" fill="#ef4444"/><text x="72" y="42" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">2</text><circle cx="215" cy="162" r="8" fill="#10b981"/><text x="215" y="165" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">3</text><circle cx="178" cy="84" r="8" fill="#d97706"/><text x="178" y="87" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">4</text></svg>`;
+        const bohrDiagramSVG = `<svg class="svg-diagram" viewBox="0 0 210 130" aria-label="التوزيع الإلكتروني"><circle cx="105" cy="65" r="18" fill="rgba(99,102,241,0.28)" stroke="#818cf8" stroke-width="2"/><text x="105" y="70" fill="#fbbf24" font-size="13" font-weight="bold" text-anchor="middle">+10</text><circle cx="105" cy="65" r="35" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3,2"/><circle cx="105" cy="30" r="4" fill="#38bdf8"/><circle cx="105" cy="100" r="4" fill="#38bdf8"/><circle cx="105" cy="65" r="55" fill="none" stroke="#10b981" stroke-width="1.3"/><circle cx="105" cy="10" r="4" fill="#10b981"/><circle cx="105" cy="120" r="4" fill="#10b981"/><circle cx="50" cy="65" r="4" fill="#10b981"/><circle cx="160" cy="65" r="4" fill="#10b981"/><circle cx="66" cy="26" r="4" fill="#10b981"/><circle cx="144" cy="26" r="4" fill="#10b981"/><circle cx="66" cy="104" r="4" fill="#10b981"/><circle cx="144" cy="104" r="4" fill="#10b981"/></svg>`;
+        const periodTableSVG = `<svg class="svg-diagram" viewBox="0 0 280 54" aria-label="دورة في الجدول الدوري"><rect x="4" y="8" width="34" height="36" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.3"/><text x="21" y="31" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">A</text><rect x="38" y="8" width="34" height="36" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.3"/><text x="55" y="31" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">B</text><rect x="72" y="8" width="34" height="36" rx="4" fill="rgba(99,102,241,0.3)" stroke="#fbbf24" stroke-width="1.6"/><text x="89" y="22" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">13</text><text x="89" y="36" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">C</text><rect x="106" y="8" width="34" height="36" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.3"/><text x="123" y="31" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">D</text><rect x="140" y="8" width="34" height="36" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.3"/><text x="157" y="31" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">E</text><rect x="174" y="8" width="34" height="36" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.3"/><text x="191" y="31" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">F</text><rect x="208" y="8" width="34" height="36" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.3"/><text x="225" y="31" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">G</text><rect x="242" y="8" width="34" height="36" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.3"/><text x="259" y="31" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">H</text></svg>`;
+
+        const subjectsData = {
+            math: {
+                title: "الرياضيات (1ع)", certSub: "شهادة نتيجة اختبار على بداية المنهج - الرياضيات", timeSeconds: 600, hasCalc: true, isEnglish: false, defaultMembers: "أبطال الرياضيات - الصف الأول الإعدادي",
+                rulesHtml: `<strong>📋 نظام التحدي (الرياضيات):</strong><ul style="margin-right: 18px; margin-top: 3px;"><li>10 أسئلة منتقاة + شاشة تمهيدية 4 ثوانٍ بنصيحة إسلامية.</li><li>عجلة حظ بعد كل 3 أسئلة (1 حلاوة / 2 حلاوة / حظ سعيد المرة القادمة).</li><li>آلة حاسبة بكسر حقيقي وسط العمليات + <span class="ltr-inline">S⇔D</span>.</li></ul>`,
+                questions: [
+                    {
+                        q: 'إذا كان : <span class="ltr-inline"><span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>9</span><span>x + 1</span></span></span> فإن قيمة : <span class="ltr-inline">x = ........</span>',
+                        options: ['<span class="ltr-inline">14</span>', '<span class="ltr-inline">15</span>', '<span class="ltr-inline">10</span>', '<span class="ltr-inline">5</span>'],
+                        ans: 0,
+                        explanation: '<span class="ltr-inline">x + 1 = (5 × 9) ÷ 3 = 15</span> ← بطرح 1 من الطرفين: <span class="ltr-inline">x = 15 - 1 = 14</span>.'
+                    },
+                    {
+                        q: 'إذا كان الطول في الرسم <span class="ltr-inline">3</span> سم والطول الحقيقي <span class="ltr-inline">18</span> متراً فإن مقياس الرسم = ........',
+                        options: ['<span class="ltr-inline">1 : 600</span>', '<span class="ltr-inline">1 : 60</span>', '<span class="ltr-inline">1 : 6</span>', '<span class="ltr-inline">1 : 6,000</span>'],
+                        ans: 0,
+                        explanation: 'نحول الطول الحقيقي إلى سم: <span class="ltr-inline">18 × 100 = 1800</span> سم، ثم نبسط النسبة <span class="ltr-inline">3 : 1800</span> بالقسمة على 3 فتصبح <span class="ltr-inline">1 : 600</span>.'
+                    },
+                    {
+                        q: 'إذا كان ثمن جاكت <span class="ltr-inline">498</span> جنيهاً بعد تخفيض <span class="ltr-inline">17%</span> من السعر الأصلي، فإن السعر الأصلي يساوي ........ جنيهاً.',
+                        options: ['<span class="ltr-inline">600</span>', '<span class="ltr-inline">582</span>', '<span class="ltr-inline">515</span>', '<span class="ltr-inline">650</span>'],
+                        ans: 0,
+                        explanation: 'نسبة السعر بعد التخفيض = <span class="ltr-inline">100% - 17% = 83%</span> ← السعر الأصلي = <span class="ltr-inline">(498 × 100) ÷ 83 = 600</span> جنيهاً.'
+                    },
+                    {
+                        q: 'اشترك ثلاثة أشخاص في تجارة، فدفع الأول <span class="ltr-inline">50,000</span> جنيه والثاني <span class="ltr-inline">40,000</span> جنيه والثالث <span class="ltr-inline">30,000</span> جنيه، وكانت الأرباح <span class="ltr-inline">30,000</span> جنيه. فإن نصيب كل منهم من الربح على الترتيب (الأول ، الثاني ، الثالث) هو ........ جنيهاً.',
+                        options: [
+                            'الأول: <span class="ltr-inline">12,500</span> ، الثاني: <span class="ltr-inline">10,000</span> ، الثالث: <span class="ltr-inline">7,500</span>',
+                            'الأول: <span class="ltr-inline">15,000</span> ، الثاني: <span class="ltr-inline">10,000</span> ، الثالث: <span class="ltr-inline">5,000</span>',
+                            'الأول: <span class="ltr-inline">10,000</span> ، الثاني: <span class="ltr-inline">10,000</span> ، الثالث: <span class="ltr-inline">10,000</span>',
+                            'الأول: <span class="ltr-inline">12,000</span> ، الثاني: <span class="ltr-inline">10,000</span> ، الثالث: <span class="ltr-inline">8,000</span>'
+                        ],
+                        ans: 0,
+                        explanation: 'نسبة المشاركة = <span class="ltr-inline">5 : 4 : 3</span> ومجموع الأجزاء = <span class="ltr-inline">12</span> ← قيمة الجزء = <span class="ltr-inline">30,000 ÷ 12 = 2,500</span> جنيه؛ فتكون الأرباح على الترتيب من اليمين: 12,500 ثم 10,000 ثم 7,500.'
+                    },
+                    {
+                        q: 'من شكل فن المقابل للمجموعتين <span class="ltr-inline">A , B</span>، فإن قيمتي (<span class="ltr-inline">A ∩ B</span>) ثم (<span class="ltr-inline">A ∪ B</span>) على الترتيب هما ........<svg class="svg-diagram" viewBox="0 0 240 115"><ellipse cx="82" cy="58" rx="68" ry="44" fill="rgba(99,102,241,0.22)" stroke="#818cf8" stroke-width="2"/><ellipse cx="158" cy="58" rx="68" ry="44" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/><text x="35" y="22" fill="#a5b4fc" font-size="13" font-weight="bold">A</text><text x="198" y="22" fill="#38bdf8" font-size="13" font-weight="bold">B</text><text x="120" y="62" fill="#fbbf24" font-size="13" font-weight="bold" text-anchor="middle">1</text><text x="65" y="45" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">2</text><text x="52" y="75" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">4</text><text x="172" y="42" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">5</text><text x="192" y="62" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">7</text><text x="172" y="82" fill="#f9fafb" font-size="12" font-weight="bold" text-anchor="middle">9</text></svg>',
+                        options: [
+                            'التقاطع: <span class="ltr-inline">{1}</span> ، والاتحاد: <span class="ltr-inline">{1, 2, 4, 5, 7, 9}</span>',
+                            'التقاطع: <span class="ltr-inline">{1, 2, 4}</span> ، والاتحاد: <span class="ltr-inline">{1, 5, 7, 9}</span>',
+                            'التقاطع: <span class="ltr-inline">∅</span> ، والاتحاد: <span class="ltr-inline">{1, 2, 4, 5, 7, 9}</span>',
+                            'التقاطع: <span class="ltr-inline">{1}</span> ، والاتحاد: <span class="ltr-inline">{2, 4, 5, 7, 9}</span>'
+                        ],
+                        ans: 0,
+                        explanation: 'التقاطع (<span class="ltr-inline">A ∩ B</span>) هو العنصر المشترك في المنتصف <span class="ltr-inline">{1}</span>، والاتحاد (<span class="ltr-inline">A ∪ B</span>) هو جميع العناصر <span class="ltr-inline">{1, 2, 4, 5, 7, 9}</span>.'
+                    },
+                    {
+                        q: 'إذا كان : <span class="ltr-inline">{x + y , 9} = {13 , y}</span> فإن قيمة : <span class="ltr-inline">x y = ........</span>',
+                        options: ['<span class="ltr-inline">36</span>', '<span class="ltr-inline">13</span>', '<span class="ltr-inline">4</span>', '<span class="ltr-inline">45</span>'],
+                        ans: 0,
+                        explanation: 'بتساوي المجموعتين: <span class="ltr-inline">y = 9</span> و <span class="ltr-inline">x + y = 13</span> ← إذن <span class="ltr-inline">x = 13 - 9 = 4</span> ← وبذلك <span class="ltr-inline">x y = 4 × 9 = 36</span>.'
+                    },
+                    {
+                        q: 'ما المعكوس الضربي للعدد <span class="ltr-inline">-2 <span class="frac"><span>1</span><span>4</span></span></span> ؟',
+                        options: [
+                            '<span class="ltr-inline">-<span class="frac"><span>4</span><span>9</span></span></span>',
+                            '<span class="ltr-inline">-<span class="frac"><span>9</span><span>4</span></span></span>',
+                            '<span class="ltr-inline"><span class="frac"><span>9</span><span>4</span></span></span>',
+                            '<span class="ltr-inline"><span class="frac"><span>4</span><span>9</span></span></span>'
+                        ],
+                        ans: 0,
+                        explanation: 'نرفع الكسر أولاً: <span class="ltr-inline">-2 <span class="frac"><span>1</span><span>4</span></span> = -<span class="frac"><span>9</span><span>4</span></span></span>، ثم نقلب البسط والمقام مع بقاء الإشارة السالبة ليصبح <span class="ltr-inline">-<span class="frac"><span>4</span><span>9</span></span></span>.'
+                    },
+                    {
+                        q: 'باقي طرح <span class="ltr-inline"><span class="frac"><span>2</span><span>5</span></span></span> من <span class="ltr-inline"><span class="frac"><span>1</span><span>4</span></span></span> يساوي ........',
+                        options: [
+                            '<span class="ltr-inline">-<span class="frac"><span>3</span><span>20</span></span></span>',
+                            '<span class="ltr-inline"><span class="frac"><span>3</span><span>20</span></span></span>',
+                            '<span class="ltr-inline"><span class="frac"><span>13</span><span>20</span></span></span>',
+                            '<span class="ltr-inline"><span class="frac"><span>3</span><span>9</span></span></span>'
+                        ],
+                        ans: 0,
+                        explanation: 'ما بعد "من" يُكتب أولاً: <span class="ltr-inline"><span class="frac"><span>1</span><span>4</span></span> - <span class="frac"><span>2</span><span>5</span></span> = <span class="frac"><span>5 - 8</span><span>20</span></span> = -<span class="frac"><span>3</span><span>20</span></span></span>.'
+                    },
+                    {
+                        q: 'باستخدام خاصية التوزيع، ناتج المقدار : <span class="ltr-inline">(-<span class="frac"><span>3</span><span>7</span></span>) × 8 + 5 × (-<span class="frac"><span>3</span><span>7</span></span>) + (-<span class="frac"><span>3</span><span>7</span></span>)</span> يساوي ........',
+                        options: ['<span class="ltr-inline">-6</span>', '<span class="ltr-inline">6</span>', '<span class="ltr-inline">-<span class="frac"><span>39</span><span>7</span></span></span>', '<span class="ltr-inline">0</span>'],
+                        ans: 0,
+                        explanation: 'بأخذ <span class="ltr-inline">(-<span class="frac"><span>3</span><span>7</span></span>)</span> عاملاً مشتركاً: <span class="ltr-inline">(-<span class="frac"><span>3</span><span>7</span></span>) × (8 + 5 + 1) = (-<span class="frac"><span>3</span><span>7</span></span>) × 14 = -6</span>.'
+                    },
+                    {
+                        q: 'إذا كان : <span class="ltr-inline">x = -<span class="frac"><span>2</span><span>7</span></span></span> ، <span class="ltr-inline">y = <span class="frac"><span>8</span><span>7</span></span></span> ، فإن قيمة المقدار : <span class="ltr-inline">4x + y</span> في أبسط صورة تساوي ........',
+                        options: [
+                            '<span class="ltr-inline">0</span>',
+                            '<span class="ltr-inline"><span class="frac"><span>16</span><span>7</span></span></span>',
+                            '<span class="ltr-inline">-<span class="frac"><span>16</span><span>7</span></span></span>',
+                            '<span class="ltr-inline">1</span>'
+                        ],
+                        ans: 0,
+                        explanation: '<span class="ltr-inline">4 × (-<span class="frac"><span>2</span><span>7</span></span>) + <span class="frac"><span>8</span><span>7</span></span> = -<span class="frac"><span>8</span><span>7</span></span> + <span class="frac"><span>8</span><span>7</span></span> = 0</span>.'
+                    }
+                ]
+            },
+            arabic: {
+                title: "اللغة العربية (1ع)", certSub: "شهادة نتيجة اختبار على بداية المنهج - اللغة العربية", timeSeconds: 480, hasCalc: false, isEnglish: false, defaultMembers: "فرسان الضاد - الصف الأول الإعدادي",
+                rulesHtml: `<strong>📋 نظام التحدي (اللغة العربية):</strong><ul style="margin-right: 18px; margin-top: 3px;"><li>10 أسئلة + شاشة تمهيدية 4 ثوانٍ بنصيحة إسلامية.</li><li>عجلة حظ بعد كل 3 أسئلة (1 حلاوة / 2 حلاوة / حظ سعيد المرة القادمة).</li></ul>`,
+                questions: [
+                    {
+                        q: 'من نصوص الاستماع: كان د. أحمد زويل يأمل أن تُلهم جائزته ........ للسعي لطلب العلم، ومضاد كلمة «أمل» هو ........',
+                        options: ['الأجيال الشابة - يأس', 'المؤرخين القدماء - خوف', 'رجالات السياسة - حزن', 'علماء الفلك فقط - ضعف'],
+                        ans: 0,
+                        explanation: 'أعرب د. أحمد زويل في كلمته عن أمله أن تُلهم الجائزة الأجيال الشابة وتُحثّهم على طلب العلم، ومضاد «أمل»: «يأس».'
+                    },
+                    {
+                        q: 'من نص «رسالة إلى المرأة المصرية»: دلالة عبارة «الفقر والزمن لم يُغيِّرا جوهرها النفسي»، ومعنى «امتزجت بوادينا» على الترتيب هما ........',
+                        options: ['ثبات قيمها الأصيلة - ارتبطت', 'رفضها للتطور - تباينت', 'ضعف تأثرها بالمجتمع - أجادت', 'ابتعادها عن الواقع - انفصلت'],
+                        ans: 0,
+                        explanation: 'عدم تغيّر جوهر المرأة المصرية أمام الفقر والزمن يدل على ثبات قيمها الأصيلة، ومعنى «امتزجت»: ارتبطت واتحدت.'
+                    },
+                    {
+                        q: 'من نص «أسطورة مصرية»: كان الدافع الحقيقي للبطل أحمد منسي في خوض البطولات ضد الإرهاب هو ........، ومضاد «التراجع» ........',
+                        options: [
+                            'إيمانه بأن سيناء جزء غالٍ من تراب مصر وبوابتها الشرقية - الثبات والإصرار',
+                            'رغبته في الابتعاد عن ميدان المعركة حفاظاً على أرواح جنوده - التردد والخوف',
+                            'سعيه لنيل التقدير والمكانة الرفيعة بين قادة الجيوش - التقهقر والانسحاب',
+                            'حرصه على تأمين الحدود الغربية للبلاد من الأخطار الخارجية - التباطؤ والضعف'
+                        ],
+                        ans: 0,
+                        explanation: 'لم ينسحب البطل أحمد منسي قط، بل تقدّم الصفوف إيماناً منه بأن سيناء جزء غالٍ من تراب مصر وبوابتها الشرقية؛ ومضاد «التراجع»: الثبات والإصرار.'
+                    },
+                    {
+                        q: 'من نص «وجه الوطن»: الجمال في قول الشاعر «قِلَاعًا مِنَ النُّورِ» هو ........، بينما قوله «تَحْكِي ضِفَافُكَ» تصوير لـ ........',
+                        options: [
+                            'تصوير للقلاع بالنور الساطع - الضفاف بشخص يحكي',
+                            'تضاد يوضح المعنى ويؤكده - النيل بسفينة تبحر',
+                            'أسلوب نهي للتحذير والنصح - الضفاف بقلعة حصينة',
+                            'ترادف يؤكد الكثرة والعظمة - النيل بطائر يحلق'
+                        ],
+                        ans: 0,
+                        explanation: '«قلاعاً من النور» تصوير جميل للقلاع بالنور الساطع، و«تحكي ضفافك» تصوير للضفاف بإنسان يحكي تاريخ النضال.'
+                    },
+                    {
+                        q: 'من نص «وجه الوطن»:<div class="poem-box">يَدُ اللهِ يَا مِصْرُ تَرْعَى سَمَاكِ .. وَفِي سَاحَةِ الحَقِّ يَعْلُو نِدَاكِ<br>وَمَا دَامَ جَيْشُكِ يَحْمِي حِمَاكِ .. سَتَمْضِي إِلَى النَّصْرِ دَوْمًا خُطَاكِ</div>علاقة قوله «سَتَمْضِي إِلَى النَّصْرِ دَوْمًا خُطَاكِ» بما قبله ........، ومضاد «تَمْضِي» ........',
+                        options: ['نتيجة - تتراجع', 'تعليل - تتكاسل', 'استدراك - ترفض', 'توضيح - تترك'],
+                        ans: 0,
+                        explanation: 'تحقيق النصر نتيجة لحماية الجيش للوطن، ومضاد «تمضي»: «تتراجع».'
+                    },
+                    {
+                        q: 'في الجملة: «تَشَبَّثَ الجنودُ داخلَ مواقعهم، ويستعين الفلاحُ بالعلم في زيادةِ الإنتاجِ»؛ إعراب الكلمتين (داخلَ - الإنتاجِ) على الترتيب هو ........',
+                        options: [
+                            'ظرف مكان منصوب بالفتحة - مضاف إليه مجرور بالكسرة',
+                            'مفعول به منصوب بالفتحة - فاعل مرفوع بالضمة',
+                            'حال منصوبة بالفتحة - اسم مجرور بالكسرة',
+                            'مفعول مطلق منصوب - نعت مجرور بالكسرة'
+                        ],
+                        ans: 0,
+                        explanation: '«داخلَ» ظرف مكان منصوب وعلامة نصبه الفتحة، و«الإنتاجِ» مضاف إليه مجرور وعلامة جره الكسرة.'
+                    },
+                    {
+                        q: 'أيٌّ من الأفعال الآتية يُعد فعلاً متعدياً لمفعول به؟',
+                        options: [
+                            'يُعينه أبناؤه في جني المحصول',
+                            'فَرِحَ الأبُ بنجاح ابنه المتفوق',
+                            'تَشَبَّثَ الجنودُ داخل مواقعهم',
+                            'ينمو الزرعُ ويترعرع في الحقول'
+                        ],
+                        ans: 0,
+                        explanation: 'الفعل «يعينه» اتصل بضمير النصب (هاء الغيبة) وهو في محل نصب مفعول به فهو فعل متعدٍّ، بينما الأفعال الأخرى لازمة اكتفت بفاعلها.'
+                    },
+                    {
+                        q: 'الفعل «تَقَدَّمَ» هو فعل ........، وأصل حروفه المجردة هو ........',
+                        options: ['مزيد ثلاثي بحرفين - قَدِمَ', 'مزيد ثلاثي بثلاثة أحرف - قَدِمَ', 'مجرد رباعي الأصل - تقدم', 'مزيد ثلاثي بحرف واحد - قَدَمَ'],
+                        ans: 0,
+                        explanation: 'الفعل «تَقَدَّمَ» أصله الثلاثي (ق د م) وزيدت عليه التاء والتضعيف، فهو مزيد ثلاثي بحرفين.'
+                    },
+                    {
+                        q: 'الفعلان «اسْتَبْسَلُوا» و «اسْتَثْمَرَ» كلاهما فعل ........، وأحرف الزيادة فيهما هي ........',
+                        options: [
+                            'مزيد ثلاثي بثلاثة أحرف - الألف والسين والتاء',
+                            'مزيد رباعي بحرفين - الألف والتاء فقط',
+                            'مجرد ثلاثي صحيح - لا توجد أحرف زيادة',
+                            'مزيد ثلاثي بحرفين - السين والتاء فقط'
+                        ],
+                        ans: 0,
+                        explanation: 'أصل «استبسلوا» (ب س ل) وأصل «استثمر» (ث م ر)، وكلاهما مزيد ثلاثي بثلاثة أحرف هي: الألف والسين والتاء.'
+                    },
+                    {
+                        q: 'كُتبت الهمزة المتطرفة على الألف في الفعل «بَدَأَ» لأنها ........، ونملأ الفراغ في «........ الطلابُ عن موعد المحاضرة» بكلمة ........',
+                        options: [
+                            'مفتوحة وما قبلها مفتوح - تَأَخَّرَ',
+                            'ساكنة وما قبلها مضموم - تَآخَرَ',
+                            'مكسورة وما قبلها مكسور - تَئَخَّرَ',
+                            'مضمومة وما قبلها ساكن - تَؤَخَّرَ'
+                        ],
+                        ans: 0,
+                        explanation: 'تُكتب الهمزة المتطرفة على الألف في «بَدَأَ» لأن ما قبلها مفتوح، وتُرسم الهمزة المتوسطة على الألف في «تَأَخَّرَ» لأنها مفتوحة بعد فتح.'
+                    }
+                ]
+            },
+            english: {
+                title: "English (1st Prep)", certSub: "شهادة نتيجة اختبار على بداية المنهج - اللغة الإنجليزية", timeSeconds: 480, hasCalc: false, isEnglish: true, defaultMembers: "أبطال اللغة الإنجليزية - الصف الأول الإعدادي",
+                rulesHtml: `<strong>📋 نظام التحدي (English):</strong><ul style="margin-right: 18px; margin-top: 3px;"><li>10 أسئلة + شاشة تمهيدية 4 ثوانٍ بنصيحة إسلامية.</li><li>عجلة حظ بعد كل 3 أسئلة (1 حلاوة / 2 حلاوة / حظ سعيد المرة القادمة).</li></ul>`,
+                questions: [
+                    { q: 'If he ________ do his homework, his teacher will be angry.', options: ["doesn't", "don't", "won't", "am not"], ans: 0, explanation: 'حالة شرطية أولى (If + مضارع بسيط ← will + المصدر)، ومع الفاعل المفرد (he) ننفي المضارع البسيط بـ <span class="ltr-inline">doesn\'t</span>.' },
+                    { q: "I have a plan to finish the task. I'm going ________ in the summer vacation.", options: ['to work', 'work', 'worked', 'works'], ans: 0, explanation: 'للتعبير عن الخطط المستقبلية نستخدم (<span class="ltr-inline">am / is / are + going to + inf.</span>)، لذا نختار <span class="ltr-inline">to work</span>.' },
+                    { q: 'What ________ going to do next weekend?', options: ['are you', 'you are', 'do you', 'did you'], ans: 0, explanation: 'في صيغة السؤال مع (<span class="ltr-inline">going to</span>) نقدم الفعل المساعد (<span class="ltr-inline">are</span>) على الفاعل (<span class="ltr-inline">you</span>).' },
+                    { q: '________ explain my answer? — Yes, you should.', options: ['Should I', 'Should you', 'He should', "They shouldn't"], ans: 0, explanation: 'الإجابة بـ (<span class="ltr-inline">Yes, you should</span>) تعني أن المتكلم سأل عن نفسه بـ (<span class="ltr-inline">Should I...?</span>).' },
+                    { q: '________ means the results or effects of an action.', options: ['Consequences', 'Benefits', 'Problems', 'Decisions'], ans: 0, explanation: 'كلمة (<span class="ltr-inline">Consequences</span>) تعني "العواقب أو النتائج" المترتبة على فعل أو قرار معين.' },
+                    { q: 'To succeed in dealing with difficult problems means to ________ them.', options: ['overcome', 'create', 'start', 'cause'], ans: 0, explanation: 'الفعل (<span class="ltr-inline">overcome</span>) معناه "يتغلب على" الصعوبات أو المشكلات بنجاح.' },
+                    { q: "'Risk' and 'danger' are ________, while 'issue' is a synonym of ________.", options: ['synonyms — problem', 'opposites — solution', 'prefixes — choice', 'suffixes — alternative'], ans: 0, explanation: 'كلمتا (<span class="ltr-inline">risk</span>) و (<span class="ltr-inline">danger</span>) مترادفتان (<span class="ltr-inline">synonyms</span>)، وكذلك (<span class="ltr-inline">issue</span>) مرادفة لكلمة (<span class="ltr-inline">problem</span>).' },
+                    { q: "The word 'succeed' is the opposite of '________'.", options: ['fail', 'feel', 'full', 'fill'], ans: 0, explanation: 'عكس كلمة (<span class="ltr-inline">succeed</span> = ينجح) هو (<span class="ltr-inline">fail</span> = يفشل).' },
+                    { q: "The suffix '________' changes the verb 'mark' into a noun, while '________' forms the adjective from 'injure'.", options: ['-er  /  -ed', '-ly  /  -less', '-ion  /  -ment', '-ist  /  -ish'], ans: 0, explanation: 'إضافة (<span class="ltr-inline">-er</span>) للفعل <span class="ltr-inline">mark</span> تحوله إلى اسم (<span class="ltr-inline">marker</span>)، وإضافة (<span class="ltr-inline">-ed</span>) للفعل <span class="ltr-inline">injure</span> تحوله إلى صفة (<span class="ltr-inline">injured</span>).' },
+                    { q: '________ the risk or you may lose the chance, and remember that good leaders have a positive ________ on their team.', options: ['Take  /  impact', 'Face  /  poster', 'Win  /  fact', 'Do  /  picture'], ans: 0, explanation: 'التعبير الصحيح هو (<span class="ltr-inline">take the risk</span> = يجازف)، و (<span class="ltr-inline">have a positive impact on</span> = له تأثير إيجابي على).' }
+                ]
+            },
+            social: {
+                title: "الدراسات الاجتماعية (1ع)", certSub: "شهادة نتيجة اختبار على بداية المنهج - الدراسات الاجتماعية", timeSeconds: 600, hasCalc: false, isEnglish: false, defaultMembers: "فرسان التاريخ والجغرافيا - الصف الأول الإعدادي",
+                rulesHtml: `<strong>📋 نظام التحدي (الدراسات):</strong><ul style="margin-right: 18px; margin-top: 3px;"><li>13 سؤالاً + شاشة تمهيدية 4 ثوانٍ بنصيحة إسلامية.</li><li>عجلة حظ بعد كل 3 أسئلة (1 حلاوة / 2 حلاوة / حظ سعيد المرة القادمة).</li></ul>`,
+                questions: [
+                    { q: 'أمامك خريطة صماء لقارة إفريقيا؛ الأرقام (<span class="ltr-inline">1</span> ثم <span class="ltr-inline">2</span> ثم <span class="ltr-inline">3</span> ثم <span class="ltr-inline">4</span>) تدل على الترتيب من اليمين إلى اليسار على ........' + africaMapSVG, options: ['نهر الكونغو - جبال أطلس - جزيرة مدغشقر - هضبة الحبشة', 'نهر النيجر - جبال البحر الأحمر - جزر القمر - هضبة البحيرات', 'نهر الكونغو - جبال الكاب - جزيرة مدغشقر - الهضبة الجنوبية', 'نهر الزمبيزي - جبال أطلس - جزيرة سيشل - هضبة شمال إفريقيا'], ans: 0, explanation: 'يشير رقم (1) وسط القارة إلى نهر الكونغو، ورقم (2) في الشمال الغربي إلى جبال أطلس الالتوائية، ورقم (3) في الجنوب الشرقي إلى جزيرة مدغشقر، ورقم (4) في الشرق إلى هضبة الحبشة.' },
+                    { q: 'ترتب على الموقع الجغرافي لقارة إفريقيا وسط قارات العالم وإشرافها على ممرات مائية مهمة ........', options: ['تحكمها في أهم طرق الملاحة العالمية واكتسابها أهمية استراتيجية', 'انخفاض درجات الحرارة في معظم أرجائها طوال شهور العام', 'قلة اتصالها الحضاري والتجاري بقارتي آسيا وأوروبا قديماً', 'عدم تعرض سواحلها لأي أطماع خارجية عبر العصور التاريخية'], ans: 0, explanation: 'تتوسط إفريقيا قارات العالم وتُشرف على ممرات مائية حيوية مثل مضيق جبل طارق، ومضيق باب المندب، وقناة السويس، مما جعلها تتحكم في أهم طرق التجارة والملاحة العالمية.' },
+                    { q: 'أيٌّ من الجبال الآتية في قارة إفريقيا نشأ نتيجة الحركات الباطنية الانكسارية؟', options: ['جبال البحر الأحمر', 'جبال أطلس', 'جبل كلمنجارو', 'جبل كينيا'], ans: 0, explanation: 'جبال البحر الأحمر تكونت نتيجة الحركات الانكسارية (الأخدود الإفريقي العظيم)، بينما جبال أطلس جبال التوائية، وجبل كلمنجارو جبل بركاني.' },
+                    { q: 'ماذا يحدث إذا لم يتعرض شرق إفريقيا لمجموعة من الانكسارات الطولية المعروفة بالأخدود الإفريقي العظيم؟', options: ['لن تتكون بعض الظاهرات التضاريسية مثل البحر الأحمر وخليجي عدن والعقبة', 'لن تتكون جبال أطلس الالتوائية في شمال غرب القارة الإفريقية', 'لن يسقط المطر الصيفي الموسمي على هضبة الحبشة في الشرق', 'ستتحول جزيرة مدغشقر إلى شبه جزيرة متصلة باليابس الإفريقي'], ans: 0, explanation: 'الأخدود الإفريقي العظيم نتج عن انكسارات طولية في شرق القارة أدت إلى تكوين البحر الأحمر وخليجي عدن والعقبة وجبال البحر الأحمر.' },
+                    { q: 'تُعد هضبة الحبشة المنبع ........ لنهر النيل، وتتميز بـ ........', options: ['الموسمي - خصوبة تربتها بسبب الطفوح البركانية', 'الدائم - سقوط الأمطار الغزيرة طوال العام', 'الموسمي - انحدارها العام من الشمال إلى الجنوب', 'الدائم - خلوّها التام من أي روافد مائية'], ans: 0, explanation: 'هضبة الحبشة هي المنبع الموسمي لنهر النيل (تسقط أمطارها صيفاً) وتتميز بخصوبة تربتها نتيجة الطفوح البركانية، بينما هضبة البحيرات الاستوائية هي المنبع الدائم.' },
+                    { q: 'يُعد نهر النيل نهراً دولياً بسبب ........، وقد حرصت مصر على عقد اتفاقيات إقليمية مع دول الحوض بهدف ........', options: ['امتداد مجراه وروافده داخل 11 دولة - تنظيم وإدارة وتنمية مياه النهر', 'مصبه في المحيط الأطلنطي - منع الملاحة النهرية في الأجزاء الجنوبية', 'مروره بدولتين فقط - تحويل مجراه الطبيعي بعيداً عن الدلتا', 'تجمده في فصل الشتاء - استخراج المعادن النفيسة من قاع النهر'], ans: 0, explanation: 'يمتد حوض نهر النيل في 11 دولة إفريقية، لذا تعقد مصر اتفاقيات إقليمية لتنظيم وإدارة وتنمية مياه النهر وتحقيق التعاون المشترك.' },
+                    { q: 'تم اكتشاف النيل الأبيض ورسم خريطة لنهر النيل حتى جنوب السودان عام <span class="ltr-inline">1839</span>م في عهد ........', options: ['محمد علي باشا', 'الخديو إسماعيل', 'الملك نخاو الثاني', 'الملك سنفرو'], ans: 0, explanation: 'أرسل محمد علي باشا رحلات استكشافية لمنابع النيل عام 1839م أسفرت عن اكتشاف النيل الأبيض ورسم خريطة للنيل حتى جنوب السودان.' },
+                    { q: 'تتمثل العلاقة بين الاقتصاد الأخضر والبيئة في أن الاقتصاد الأخضر يهدف إلى ........', options: ['تحقيق نمو اقتصادي مستدام مع الحفاظ على البيئة وتقليل التلوث', 'التوسع في استخدام الوقود الأحفوري لزيادة الإنتاج الصناعي فقط', 'استنزاف الموارد الطبيعية المتاحة لتحقيق أرباح مالية سريعة', 'إيقاف الأنشطة الزراعية والصناعية لحماية الغابات الاستوائية'], ans: 0, explanation: 'الاقتصاد الأخضر اقتصاد صديق للبيئة يوازن بين تحقيق التنمية الاقتصادية المستدامة وحماية الموارد الطبيعية والحد من الانبعاثات الضارة.' },
+                    { q: 'تطور بناء المقابر الملكية في عصر الدولة القديمة إلى هرم مدرج في عهد الملك ........، ثم إلى هرم كامل في عهد الملك ........ على الترتيب.', options: ['زوسر - خوفو', 'خوفو - أوسركاف', 'سنفرو - زوسر', 'أوناس - خفرع'], ans: 0, explanation: 'شيد الملك زوسر هرم سقارة المدرج، ثم اكتمل الشكل الهرمي الحقيقي في عهد الملك خوفو.' },
+                    { q: 'مؤسس الأسرة الخامسة الذي اهتم بتشييد معابد الشمس المكشوفة في أبي صير بالجيزة وأقام المسلات الضخمة هو الملك ........', options: ['أوسركاف', 'سنفرو', 'زوسر', 'نعرمر'], ans: 0, explanation: 'الملك أوسركاف هو مؤسس الأسرة الخامسة وشيد معابد الشمس المكشوفة والمسلات الضخمة.' },
+                    { q: 'تُعد نصوص الأهرام من الأدب الديني في مصر القديمة، وترجع أهميتها التاريخية إلى أنها ........', options: ['أمدّتنا بالكثير من المعلومات المهمة عن المعتقدات الدينية للمصريين القدماء', 'سجلت تفاصيل المعاهدات التجارية والبحرية مع بلاد فينيقيا', 'وضحت طرق بناء السفن الحربية في عصر الدولة الوسطى', 'شملت القوانين الخاصة بتقسيم الأراضي الزراعية والضرائب'], ans: 0, explanation: 'نصوص الأهرام كتابات دينية سُجلت على جدران بعض الأهرامات من الداخل لتكون عوناً للميت في الحياة الأخرى، وكشفت لنا عن معتقدات المصريين الدينية.' },
+                    { q: 'اختلفت نشأة حضارة قرطاج عن حضارات مصر وكوش وأكسوم في أن حضارة قرطاج ........', options: ['لم ترتبط بنهر النيل وإنما قامت على الساحل الشمالي معتمدة على التجارة', 'قامت على ضفاف نهر الكونغو واعتمدت على حرفة الرعي والتنقل', 'نشأت في أقصى جنوب إفريقيا على يد الإغريق والبطالمة', 'اعتمدت على الزراعة المطرية فوق مرتفعات هضبة الحبشة'], ans: 0, explanation: 'أسس الفينيقيون مدينة قرطاج على ساحل البحر المتوسط شمال إفريقيا وازدهرت بفضل التجارة البحرية دون أن ترتبط بنهر النيل.' },
+                    { q: 'الرحالة العربي الذي اخترق الصحراء الكبرى ووصل إلى مملكة مالي هو ........، بينما مثلت ........ معبراً لانتقال الحضارة الإسلامية إلى إفريقيا (على الترتيب).', options: ['ابن بطوطة - شبه جزيرة سيناء', 'الإدريسي - جزيرة مدغشقر', 'ابن خلدون - هضبة الشطوط', 'المسعودي - جبال الكاب'], ans: 0, explanation: 'الرحالة العربي ابن بطوطة عبر الصحراء الكبرى ووصل إلى مالي، وتُعد شبه جزيرة سيناء المعبر الحضاري الذي انتقلت من خلاله الحضارات من آسيا إلى إفريقيا.' }
+                ]
+            },
+            religion: {
+                title: "التربية الدينية الإسلامية (1ع)", certSub: "شهادة نتيجة اختبار على بداية المنهج - التربية الدينية", timeSeconds: 600, hasCalc: false, isEnglish: false, defaultMembers: "فرسان الإسلام - الصف الأول الإعدادي",
+                rulesHtml: `<strong>📋 نظام التحدي (التربية الدينية):</strong><ul style="margin-right: 18px; margin-top: 3px;"><li>15 سؤالاً + شاشة تمهيدية 4 ثوانٍ بنصيحة إسلامية.</li><li>عجلة حظ بعد كل 3 أسئلة (1 حلاوة / 2 حلاوة / حظ سعيد المرة القادمة).</li></ul>`,
+                questions: [
+                    { q: 'معنى اسم الله الحسنى (المُغِيث) هو ........', options: ['الذي يُجيب دعاء الملهوف ويرفع عنه الكرب', 'القوي العزيز الذي لا يُغلب في ملكه', 'الذي يعلم الغيب وما تخفي الصدور', 'الذي يُحيي الموتى ويُميت الأحياء'], ans: 0, explanation: 'اسم الله (المُغيث) معناه: الذي يُنقذ عباده حين تضيق بهم الدنيا، ويُجيب دعاء المضطر والملهوف ويرفع عنه الكرب.' },
+                    { q: 'من أمثلة إغاثة الله (تعالى) لخلقه في الحياة وفي قصص الأنبياء ........', options: ['جميع ما سبق من إنزال الأمطار واستجابة المضطر وتفريج الكرب', 'إنزال الأمطار الغزيرة لإحياء الأرض القاحلة فقط', 'استجابة دعاء المضطر في الشدائد والمحن فقط', 'تفريج كرب المكروبين وإزالة الهموم عنهم فقط'], ans: 0, explanation: 'تتجلى إغاثة الله لخلقه في إنزال المطر، وإجابة دعاء المضطر، وتفريج كرب المكروبين.' },
+                    { q: 'ما سبب نزول الآيات الأولى من سورة (التحريم)؟', options: ['تحريم النبي ﷺ شيئاً أحلّه الله ابتغاء مرضاة أزواجه', 'أن بعض الصحابة أخطئوا في فهم آية قرآنية كريمة', 'تحريم أحد الصحابة شيئاً على نفسه دون استشارة النبي ﷺ', 'امتناع المشركين عن دخول مكة المكرمة في العام السادس'], ans: 0, explanation: 'سُميت سورة التحريم بهذا الاسم لأن النبي ﷺ حرّم على نفسه تناول طعام أحله الله له ابتغاء مرضاة بعض أزواجه، فعاتبه الله على ذلك.' },
+                    { q: 'قوله تعالى: <span class="quran-phrase">﴿قَدْ فَرَضَ اللَّهُ لَكُمْ تَحِلَّةَ أَيْمَانِكُمْ﴾</span> تعني عبارة (تحلّة أيمانكم) ........، وحكم تحريم الإنسان ما أحلّه الله له ........ (على الترتيب).', options: ['الكفارة عن اليمين - لا يجوز', 'الاستغفار بعد الحلف - يجوز لإرضاء الناس', 'الحلف بالله عند الضرورة - يجوز مطلقاً', 'تحليل ما حرّمه الله - مستحب شرعاً'], ans: 0, explanation: '«تحلّة أيمانكم» أي كفّارة اليمين، ولا يجوز لأي شخص أن يُحرّم على نفسه ما أحله الله.' },
+                    { q: 'معنى التجويد لغةً هو ........، والطريقة التي ينبغي اتباعها في تلاوة القرآن الكريم هي ........ (على الترتيب).', options: ['التحسين والإتقان - تلاوته كما قرأه النبي ﷺ', 'التفسير والبيان - تلاوته بسرعة دون تطبيق القواعد', 'التوضيح والشرح - تلاوته بأي طريقة تراها مناسبة', 'الحفظ والاستظهار - تلاوته دون الاهتمام بمخارج الحروف'], ans: 0, explanation: 'التجويد في اللغة: التحسين والإتقان، ويجب قراءة القرآن كما قرأه النبي ﷺ وتلقّاه عن جبريل عليه السلام.' },
+                    { q: 'مرتبة التلاوة بتمهّل شديد مع إعطاء كل حرف حقه هي ........، بينما القراءة السريعة مع الحفاظ على قواعد التجويد هي ........ (على الترتيب).', options: ['التحقيق - الحدر', 'التدوير - التحقيق', 'الحدر - التدوير', 'الترتيل - الوقف'], ans: 0, explanation: 'التحقيق أعلى مراتب التلاوة (بتمهل شديد للتعليم)، والتدوير مرتبة وسطى، والحدر هو القراءة السريعة مع الالتزام بأحكام التجويد.' },
+                    { q: 'عدد تكبيرات صلاة الجنازة ........ تكبيرات، وعدد السجدات فيها ........ (على الترتيب).', options: ['أربع - لا يوجد سجدات', 'ثلاث - أربع سجدات', 'سبع - سجدتان فقط', 'اثنتان - ثماني سجدات'], ans: 0, explanation: 'صلاة الجنازة أربع تكبيرات تؤدى وقوفاً بلا ركوع ولا سجود.' },
+                    { q: 'في صلاة الجنازة: تُقرأ سورة (الفاتحة) بعد التكبيرة ........، ويُقرأ النصف الثاني من التشهد بعد التكبيرة ........ (على الترتيب).', options: ['الأولى - الثانية', 'الثانية - الثالثة', 'الثالثة - الرابعة', 'الأولى - الرابعة'], ans: 0, explanation: 'بعد التكبيرة الأولى الفاتحة، وبعد الثانية الصلاة على النبي ﷺ (النصف الثاني من التشهد)، وبعد الثالثة الدعاء للميت، وبعد الرابعة الدعاء للمسلمين.' },
+                    { q: 'أول مظاهر الوحي لرسول الله ﷺ كانت ........، وكان النبي ﷺ يتعبد قبل نزول الوحي في ........ (على الترتيب).', options: ['الرؤيا الصادقة - غار حراء', 'التكليم المباشر - غار ثور', 'صلصلة الجرس - المدينة المنورة', 'نزول جبريل على صورته الحقيقية - الطائف'], ans: 0, explanation: 'بدأ الوحي لرسول الله ﷺ بالرؤيا الصادقة في منامه، وكان يتحنث (يتعبد) في غار حراء بجبل النور.' },
+                    { q: 'ورد في حديث عائشة (رضي الله عنها) أن أشدّ صور الوحي على النبي ﷺ كان يأتيه في مثل ........، واستمر نزول الوحي مدة ........ (على الترتيب).', options: ['صلصلة الجرس - ثلاثاً وعشرين سنة', 'صوت الريح - أربعاً وعشرين سنة', 'صوت المطر - خمساً وعشرين سنة', 'صوت الرعد - ستاً وعشرين سنة'], ans: 0, explanation: 'أخبر النبي ﷺ أن الملك كان يأتيه أحياناً في مثل صلصلة الجرس وهو أشده عليه، واستمر الوحي ينزل عليه 23 سنة.' },
+                    { q: 'ألقى إخوة يوسف (عليه السلام) به في البئر ........، وعندما اشتراه عزيز مصر قال لزوجته: ........ (على الترتيب).', options: ['حسداً له على محبة أبيه - «أكرمي مثواه عسى أن ينفعنا»', 'لأنه كان فقيراً ومحتاجاً - «اجعليه خادماً عادياً في القصر»', 'بسبب نزاع على المال - «أرسليه إلى السوق ليبيع البضائع»', 'لأنه لم يكن أخاً لهم - «اجعليه رئيساً لديوان الملك»'], ans: 0, explanation: 'ألقى إخوة يوسف به في البئر حسداً له على تعلق قلب أبيه به، ولما اشتراه عزيز مصر أوصى زوجته بإكرام مثواه.' },
+                    { q: 'السبب الذي جعل العزيز يثق بيوسف (عليه السلام) هو ........، وعندما راودته امرأة العزيز عن نفسه ........ (على الترتيب).', options: ['حكمته وأمانته - استعصم بالله ورفض المعصية وآثر السجن', 'قوته البدنية - استجاب لها خوفاً من العقاب والسجن', 'معرفته بالتجارة - استعان بمن في القصر للدفاع عنه', 'حُسنه الباهر - غادر البلاد متجهاً إلى أرض كنعان'], ans: 0, explanation: 'وثق العزيز بيوسف لحكمته وأمانته، وعندما راودته امرأة العزيز تمسّك بعفّته وتقواه ورفض المعصية مفضلاً السجن عليها.' },
+                    { q: 'أرسل الله (تعالى) النبي محمداً ﷺ ........، والتحية التي تدل على نشر السلام والمودة في الإسلام هي ........ (على الترتيب).', options: ['رحمة مهداة للعالمين - «السلام عليكم ورحمة الله وبركاته»', 'ليُصلح بين قبائل العرب فقط - «مرحباً بك في ديارنا»', 'لنشر القوة والشدة في الأرض - «كيف حالك اليوم؟»', 'للمسلمين في المدينة المنورة فقط - «أهلاً وسهلاً بك»'], ans: 0, explanation: 'قال تعالى: ﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ﴾، وتحية المسلمين «السلام عليكم ورحمة الله وبركاته» دعاء وعهد بالأمن والمودة.' },
+                    { q: 'أيٌّ من العبارات الآتية <span style="color:#f87171;text-decoration:underline;">لا تُعبّر</span> عن مفهوم الرحمة في الإسلام؟', options: ['الانتقام الشديد ممن يسيء إليك', 'العفو عند المقدرة والصفح عن المسيئين', 'الإحسان إلى المحتاجين والرفق بالحيوان', 'العطف على الصغير وتوقير الكبير'], ans: 0, explanation: 'الانتقام الشديد يتنافى مع رحمة الإسلام؛ فقد عفا النبي ﷺ عن أهل الطائف وأهل مكة يوم الفتح، وأمر بالرفق بالحيوان.' },
+                    { q: 'أرسى النبي ﷺ قواعد التعايش السلمي مع غير المسلمين، ويظهر ذلك جليّاً في ........', options: ['وثيقة المدينة المنورة التي ضمنت لأهل الذمة حريتهم الدينية وأمنهم الاجتماعي', 'منع التعامل التجاري والمالي مع غير المسلمين في المدينة المنورة', 'إجبار أهل الكتاب على ترك ديارهم وممتلكاتهم عند الهجرة النبوية', 'اقتصار البر والإحسان والمعاملة الحسنة على الأقارب والمسلمين فقط'], ans: 0, explanation: 'وثيقة المدينة المنورة (أول دستور في التاريخ الإسلامي) أرست التعايش السلمي وضمنت لأهل الذمة حريتهم الدينية وأمنهم الاجتماعي.' }
+                ]
+            },
+            science: {
+                title: "العلوم (1ع)", certSub: "شهادة نتيجة اختبار على بداية المنهج - العلوم", timeSeconds: 720, hasCalc: false, isEnglish: false, defaultMembers: "علماء المستقبل - الصف الأول الإعدادي",
+                rulesHtml: `<strong>📋 نظام التحدي (العلوم):</strong><ul style="margin-right: 18px; margin-top: 3px;"><li>15 سؤالاً + شاشة تمهيدية 4 ثوانٍ بنصيحة إسلامية.</li><li>عجلة حظ بعد كل 3 أسئلة (1 حلاوة / 2 حلاوة / حظ سعيد المرة القادمة).</li></ul>`,
+                questions: [
+                    { q: 'العالم الذي اكتشف أن دورية خواص العناصر ترتبط بأعدادها الذرية هو ........، بينما وضع العالم ........ أول نظرية علمية عن الذرة (على الترتيب).', options: ['موزلي - دالتون', 'مندليف - رذرفورد', 'دالتون - موزلي', 'رذرفورد - بور'], ans: 0, explanation: 'رتّب موزلي العناصر تصاعدياً حسب أعدادها الذرية بعد اكتشافه أن دورية خواصها ترتبط بالعدد الذري، بينما وضع دالتون أول نظرية علمية عن الذرة.' },
+                    { q: 'الذرة متعادلة كهربياً في حالتها العادية بسبب تساوي ........، ويتساوى العدد الذري مع العدد الكتلي عند ........ (على الترتيب).', options: ['عدد البروتونات الموجبة مع الإلكترونات السالبة - عدم احتواء النواة على نيوترونات', 'عدد البروتونات الموجبة مع النيوترونات - وجود إلكترونات في المستوى الخارجي', 'كتلة النواة المركزية مع كتلة الإلكترونات - تساوي مستويات الطاقة الرئيسية', 'عدد النيوترونات المتعادلة مع الإلكترونات - فقد الذرة المتعادلة لإلكترون'], ans: 0, explanation: 'تتعادل الذرة كهربياً لتساوي عدد الإلكترونات السالبة مع البروتونات الموجبة؛ وإذا خلت النواة من النيوترونات يتساوى العدد الذري مع الكتلي.' },
+                    { q: 'صور مختلفة من ذرات نفس العنصر تتفق في العدد الذري وتختلف في العدد الكتلي تُعرف باسم ........', options: ['النظائر', 'الأيونات', 'أشباه الفلزات', 'المركبات'], ans: 0, explanation: 'النظائر هي صور مختلفة لذرات العنصر الواحد تتفق في العدد الذري وتختلف في العدد الكتلي.' },
+                    { q: 'من الشكل المقابل للتوزيع الإلكتروني لذرة العنصر (<span class="ltr-inline">X</span>)، يقع هذا العنصر في ........، وتُستخدم العلاقة ........ لحساب سعة مستويات الطاقة الرئيسية (على الترتيب).' + bohrDiagramSVG, options: ['الدورة الثانية والمجموعة الصفرية  -  <span class="ltr-inline">2n<sup>2</sup></span>', 'الدورة الثالثة والمجموعة <span class="ltr-inline">2A</span>  -  <span class="ltr-inline">n<sup>2</sup></span>', 'الدورة الثانية والمجموعة <span class="ltr-inline">8A</span>  -  <span class="ltr-inline">2n</span>', 'الدورة الأولى والمجموعة <span class="ltr-inline">1A</span>  -  <span class="ltr-inline">2n + 2</span>'], ans: 0, explanation: 'توجد 2 مستويات طاقة مشغولة بالإلكترونات (الدورة 2) ومستوى الطاقة الأخير مكتمل بـ 8 إلكترونات فيقع في المجموعة الصفرية، وتُحسب سعة المستويات من العلاقة <span class="ltr-inline">2n<sup>2</sup></span>.' },
+                    { q: 'عنصر يقع في الدورة الثالثة ومستوى طاقته الأخير (<span class="ltr-inline">M</span>) به نفس عدد إلكترونات المستوى (<span class="ltr-inline">K</span>)، فإن عدده الذري يساوي ........ ونوعه ........ (على الترتيب).', options: ['<span class="ltr-inline">12</span> - فلز', '<span class="ltr-inline">10</span> - غاز خامل', '<span class="ltr-inline">18</span> - غاز خامل', '<span class="ltr-inline">4</span> - فلز'], ans: 0, explanation: 'المستوى K يتشبع بـ 2 إلكترون، وبما أن العنصر في الدورة 3 فالتوزيع هو (2, 8, 2)، أي أن عدده الذري = 12 وهو فلز.' },
+                    { q: 'الشكل التالي يمثل إحدى دورات الجدول الدوري الحديث؛ ما رقم الدورة وما اسم مجموعة العنصر (<span class="ltr-inline">A</span>) ثم العنصر (<span class="ltr-inline">G</span>) على الترتيب من اليمين إلى اليسار؟' + periodTableSVG, options: ['الدورة الثالثة  -  مجموعة الأقلاء (<span class="ltr-inline">A</span>)  -  مجموعة الهالوجينات (<span class="ltr-inline">G</span>)', 'الدورة الثانية  -  مجموعة الهالوجينات (<span class="ltr-inline">A</span>)  -  مجموعة الأقلاء (<span class="ltr-inline">G</span>)', 'الدورة الثالثة  -  الغازات النبيلة (<span class="ltr-inline">A</span>)  -  مجموعة الأقلاء (<span class="ltr-inline">G</span>)', 'الدورة الرابعة  -  مجموعة الأقلاء (<span class="ltr-inline">A</span>)  -  أشباه الفلزات (<span class="ltr-inline">G</span>)'], ans: 0, explanation: 'العنصر C عدده الذري 13 (توزيعه 2, 8, 3) فيقع في الدورة الثالثة؛ وتبدأ الدورة بالمجموعة 1A (الأقلاء: A) وتنتهي قبل الغازات النبيلة بالمجموعة 7A (الهالوجينات: G).' },
+                    { q: 'بزيادة العدد الذري من أعلى إلى أسفل في مجموعة الأقلاء يزداد ........، وتقل ........، بينما في الهالوجينات ........ درجات الانصهار والغليان (على الترتيب).', options: ['نصف القطر الذري والنشاط الكيميائي - درجتا الانصهار والغليان - تزداد', 'النشاط الكيميائي والصلابة - نصف القطر الذري والكتلة - تقل', 'درجتا الانصهار والغليان - النشاط الكيميائي والكثافة - تظل ثابتة', 'عدد إلكترونات التكافؤ - نصف القطر الذري والحجم - تزداد'], ans: 0, explanation: 'في مجموعة الأقلاء بزيادة العدد الذري يزداد نصف القطر الذري ويزداد النشاط الكيميائي وتقل درجتا الانصهار والغليان، أما في الهالوجينات فتزداد درجتا الانصهار والغليان.' },
+                    { q: 'تنتمي مجموعة الأقلاء إلى الفئة ........، بينما تنتمي الهالوجينات وأشباه الفلزات إلى الفئة ........، ويكون تكافؤ الغازات الخاملة ........ (على الترتيب).', options: ['<span class="ltr-inline">s</span>  -  <span class="ltr-inline">p</span>  -  صفراً', '<span class="ltr-inline">p</span>  -  <span class="ltr-inline">s</span>  -  أحادياً', '<span class="ltr-inline">d</span>  -  <span class="ltr-inline">p</span>  -  صفراً', '<span class="ltr-inline">s</span>  -  <span class="ltr-inline">d</span>  -  ثنائياً'], ans: 0, explanation: 'الأقلاء تقع يسار الجدول في الفئة s، والهالوجينات وأشباه الفلزات تقع يمين الجدول في الفئة p، والغازات الخاملة تكافؤها صفر.' },
+                    { q: 'أبسط صورة نقية للمادة لا يمكن فصل مكوناتها تُسمى ........، وعند تحليل الماء المحمض كهربياً فإنه ........ (على الترتيب).', options: ['العنصر - ينحل إلى عنصريه الهيدروجين والأكسجين', 'المخلوط - يتحول إلى بخار ماء فقط دون تفكك', 'المركب - يترسب الكربون الأسود في قاع الإناء', 'الجزيء - ينحل إلى غازي النيتروجين والهيدروجين'], ans: 0, explanation: 'العنصر أبسط صورة نقية للمادة، بينما الماء مركب ينحل بالتحليل الكهربي إلى عنصريه: غاز الهيدروجين وغاز الأكسجين.' },
+                    { q: 'عدد العناصر المكونة لجزيء حمض الكبريتيك (<span class="ltr-inline">H<sub>2</sub>SO<sub>4</sub></span>) يساوي ........ عناصر، بينما عدد الذرات الكلي في الجزيء الواحد يساوي ........ ذرات (على الترتيب).', options: ['<span class="ltr-inline">3</span>  -  <span class="ltr-inline">7</span>', '<span class="ltr-inline">7</span>  -  <span class="ltr-inline">3</span>', '<span class="ltr-inline">2</span>  -  <span class="ltr-inline">6</span>', '<span class="ltr-inline">4</span>  -  <span class="ltr-inline">7</span>'], ans: 0, explanation: 'يتكون حمض الكبريتيك من 3 عناصر (H, S, O)، ومجموع ذراته = 2 + 1 + 4 = 7 ذرات.' },
+                    { q: 'يُرمز لعنصر الصوديوم بالرمز ........، ولعنصر الفوسفور بالرمز ........، والفلز السائل الوحيد في الجدول الدوري هو ........ (على الترتيب).', options: ['<span class="ltr-inline">Na</span>  -  <span class="ltr-inline">P</span>  -  الزئبق', '<span class="ltr-inline">So</span>  -  <span class="ltr-inline">F</span>  -  البروم', '<span class="ltr-inline">Na</span>  -  <span class="ltr-inline">Ph</span>  -  البروم', '<span class="ltr-inline">K</span>  -  <span class="ltr-inline">P</span>  -  الزئبق'], ans: 0, explanation: 'رمز الصوديوم Na ورمز الفوسفور P، والفلز السائل الوحيد هو الزئبق بينما البروم هو اللافلز السائل الوحيد.' },
+                    { q: 'يُستخدم غاز ........ في ملء المناطيد لخفته، بينما تُملأ إطارات السيارات بغاز ........ لعدم تأثره بتغير درجة الحرارة (على الترتيب).', options: ['الهيليوم - النيتروجين', 'الأكسجين - الهيليوم', 'الهيدروجين - الكلور', 'النيتروجين - الأكسجين'], ans: 0, explanation: 'يُستخدم الهيليوم في ملء المناطيد، بينما يُستخدم النيتروجين في ملء إطارات السيارات لثبات حجمه مع تغير الحرارة وعدم تفاعله مع المطاط.' },
+                    { q: 'عند وضع شريطي دوار الشمس الأحمر والأزرق في معجون الأسنان وفي عصير الليمون، فإن ........', options: ['معجون الأسنان يُزرّق الشريط الأحمر، وعصير الليمون يُحمّر الشريط الأزرق', 'معجون الأسنان يُحمّر الشريط الأزرق، وعصير الليمون يُزرّق الشريط الأحمر', 'كلاهما يُحمّر شريط دوار الشمس الأزرق ويترك الشريط الأحمر كما هو', 'لا يتأثر لون شريطي دوار الشمس في معجون الأسنان أو عصير الليمون'], ans: 0, explanation: 'معجون الأسنان مادة قلوية تُزرّق شريط دوار الشمس الأحمر، بينما عصير الليمون مادة حمضية تُحمّر شريط دوار الشمس الأزرق.' },
+                    { q: 'يطفو الخشب على سطح الماء بينما تغوص فيه العملة المعدنية لأن ........', options: ['كثافة الخشب أقل من كثافة الماء، بينما كثافة العملة المعدنية أكبر من كثافة الماء', 'كتلة الخشب دائماً أصغر من كتلة العملة المعدنية مهما اختلف حجمهما', 'حجم العملة المعدنية أكبر من حجم قطعة الخشب الموضوعة في الماء', 'الخشب مادة عازلة للحرارة بينما العملة المعدنية موصلة للتيار الكهربي'], ans: 0, explanation: 'تطفو المواد الأقل كثافة من الماء (مثل الخشب) فوق سطحه، وتغوص المواد الأكبر كثافة من الماء (مثل المعادن).' },
+                    { q: 'العنصر اللازم لاخضرار أوراق النبات هو ........، والعنصر اللازم لتقوية الجذور هو ........، ويعمل فيتامين (<span class="ltr-inline">D</span>) على ........ (على الترتيب).', options: ['النيتروجين - الفوسفور - ضبط مستويات الكالسيوم والفوسفور للوقاية من هشاشة العظام', 'البوتاسيوم - النيتروجين - تحسين الرؤية الليلية وتقوية حاسة الإبصار فقط', 'الفوسفور - الكالسيوم - زيادة سرعة تجلط الدم عند حدوث الجروح السطحية', 'النيتروجين - البوتاسيوم - الوقاية من نزلات البرد وتقوية الجهاز التنفسي'], ans: 0, explanation: 'النيتروجين ضروري لاخضرار الأوراق، والفوسفور لتقوية الجذور، وفيتامين (D) يضبط مستويات الكالسيوم والفوسفور للوقاية من هشاشة العظام.' }
+                ]
+            }
+        };
+let currentSubjectKey = "math", quizQuestions = [], userMistakes = [], teamName = "", teamMembers = "";
+        let currentQ = 0, score = 0, correctCount = 0, totalTimeLeft = 600, timerInterval, isFrozen = false, freezeTimeout;
+        let isDoubleActive = false, used5050 = false, usedFreeze = false, usedDouble = false, isAnswered = false;
+        let preGeneratedImageFile = null, preGeneratedDataUrl = null;
+
+        const islamicAdvices = [
+            "«وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ» — اجتهد واطلب العون من الله قبل كل سؤال.",
+            "أخلص نيتك في طلب العلم، فالعلم عبادة يُرفع بها صاحبها درجات.",
+            "الأمانة في الإجابة والتعاون الجميل بين أفراد الفريق بركة وتوفيق.",
+            "إذا أخطأت في سؤال فقل: قدر الله وما شاء فعل، وتعلّم منه ولا تتوقف.",
+            "تواضع عند الفوز، وادعُ لزملائك بالتوفيق؛ فالدعاء بظهر الغيب مستجاب."
+        ];
+
+        const quizWheelItems = ["1 حلاوة 🍬", "2 حلاوة 🍭", "حظ سعيد المرة القادمة 😅"];
+        const quizWheelColors = ["#059669", "#d97706", "#4f46e5"];
+        let wheelAngle = 0, isWheelSpinning = false;
+
+        function drawQuizWheel() {
+            const canvas = document.getElementById("quizWheelCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 6;
+            const arc = (2 * Math.PI) / quizWheelItems.length;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            quizWheelItems.forEach((label, i) => {
+                const start = wheelAngle + i * arc, end = start + arc;
+                ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, end); ctx.closePath();
+                ctx.fillStyle = quizWheelColors[i]; ctx.fill();
+                ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
+                ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2);
+                ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.font = "bold 14px Segoe UI, Tahoma";
+                ctx.fillText(label, r - 12, 5); ctx.restore();
+            });
+        }
+
+        function openQuizWheel() {
+            drawQuizWheel();
+            document.getElementById("wheel-result-banner").innerText = "اضغط على العجلة لتجربة حظك";
+            document.getElementById("quizWheelCenterBtn").disabled = false;
+            document.getElementById("btn-close-wheel").style.display = "none";
+            document.getElementById("wheel-overlay").style.display = "flex";
+        }
+
+        function spinQuizWheel() {
+            if (isWheelSpinning) return;
+            isWheelSpinning = true;
+            document.getElementById("quizWheelCenterBtn").disabled = true;
+            const duration = 3400, extra = (5 + Math.random() * 4) * 2 * Math.PI;
+            const startAngle = wheelAngle, targetAngle = startAngle + extra, startTime = performance.now();
+            let lastSector = -1;
+
+            function step(now) {
+                const p = Math.min((now - startTime) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                wheelAngle = startAngle + (targetAngle - startAngle) * ease;
+                drawQuizWheel();
+                const arc = (2 * Math.PI) / quizWheelItems.length;
+                const ptr = (1.5 * Math.PI - (wheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+                const sec = Math.floor(ptr / arc) % quizWheelItems.length;
+                if (sec !== lastSector) { playSound('tick'); lastSector = sec; }
+                if (p < 1) requestAnimationFrame(step);
+                else {
+                    isWheelSpinning = false;
+                    const chosen = quizWheelItems[sec];
+                    const isLuck = chosen.includes("حظ سعيد");
+                    document.getElementById("wheel-result-banner").innerText = isLuck ? chosen : `🎉 مبروك! النتيجة: ${chosen}`;
+                    document.getElementById("btn-close-wheel").style.display = "block";
+                    playSound('win');
+                    if (!isLuck) confetti({ particleCount: 70, spread: 65 });
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function closeQuizWheel() {
+            document.getElementById("wheel-overlay").style.display = "none";
+            if (currentQ < quizQuestions.length) loadQuestion();
+            else finishQuiz(false);
+        }
+
+        function showSubjectIntro(subTitle, onDone) {
+            const overlay = document.getElementById("intro-overlay");
+            const advice = islamicAdvices[Math.floor(Math.random() * islamicAdvices.length)];
+            document.getElementById("intro-subject-name").innerText = `مادة ${subTitle}`;
+            document.getElementById("intro-advice-text").innerText = advice;
+            overlay.style.display = "flex";
+            let left = 4;
+            document.getElementById("intro-countdown").innerText = `تبدأ الأسئلة خلال ${left} ثوانٍ...`;
+            const interval = setInterval(() => {
+                left--;
+                if (left > 0) document.getElementById("intro-countdown").innerText = `تبدأ الأسئلة خلال ${left} ثوانٍ...`;
+            }, 1000);
+            setTimeout(() => { clearInterval(interval); overlay.style.display = "none"; onDone(); }, 4000);
+        }
+
+        function selectSubject(key) {
+            currentSubjectKey = key;
+            document.querySelectorAll(".subject-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`sub-btn-${key}`).classList.add("active");
+            document.getElementById("rules-card").innerHTML = subjectsData[key].rulesHtml;
+        }
+
+        function shuffleArray(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+            return a;
+        }
+
+        function prepareRandomizedQuestions(baseList) {
+            return shuffleArray(baseList).map(item => {
+                const opts = shuffleArray(item.options.map((text, idx) => ({ text, isCorrect: idx === item.ans })));
+                return { q: item.q, options: opts.map(o => o.text), ans: opts.findIndex(o => o.isCorrect), explanation: item.explanation };
+            });
+        }
+
+        function setTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`btn-theme-${theme}`).classList.add("active");
+        }
+
+        function formatTime(sec) { return `${Math.floor(sec / 60).toString().padStart(2, '0')}:${(sec % 60).toString().padStart(2, '0')}`; }
+        function getLetters() { return subjectsData[currentSubjectKey].isEnglish ? ["A", "B", "C", "D"] : ["أ", "ب", "ج", "د"]; }
+
+        function startQuiz() {
+            const nameInput = document.getElementById("team-name-input").value.trim();
+            const membersInput = document.getElementById("team-members-input").value.trim();
+            if (!nameInput) { alert("من فضلك اكتب اسم الفريق أو الطالب أولاً!"); return; }
+
+            const subData = subjectsData[currentSubjectKey];
+            teamName = nameInput; teamMembers = membersInput || subData.defaultMembers;
+            quizQuestions = prepareRandomizedQuestions(subData.questions);
+            userMistakes = []; currentQ = 0; score = 0; correctCount = 0;
+            totalTimeLeft = subData.timeSeconds; isFrozen = false; isDoubleActive = false;
+            used5050 = usedFreeze = usedDouble = false;
+
+            document.getElementById("btn-5050").disabled = false;
+            document.getElementById("btn-freeze").disabled = false;
+            document.getElementById("btn-double").disabled = false;
+            document.getElementById("btn-double").classList.remove("active-double");
+
+            const powerBar = document.getElementById("powerups-bar");
+            const calcBtn = document.getElementById("btn-calc");
+            if (subData.hasCalc) { powerBar.classList.add("with-calc"); calcBtn.classList.remove("hidden"); }
+            else { powerBar.classList.remove("with-calc"); calcBtn.classList.add("hidden"); document.getElementById("calculator-modal").style.display = "none"; }
+
+            const qBox = document.getElementById("question-text"), optGrid = document.getElementById("options-container");
+            qBox.classList.toggle("en-mode", subData.isEnglish);
+            optGrid.classList.toggle("en-mode", subData.isEnglish);
+
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "none";
+            document.getElementById("quiz-screen").classList.remove("hidden");
+            document.getElementById("display-team-name").innerText = teamName;
+            document.getElementById("timer-display").classList.remove("danger", "frozen");
+
+            showSubjectIntro(subData.title, () => { startGlobalTimer(); loadQuestion(); });
+        }
+
+        function startGlobalTimer() {
+            clearInterval(timerInterval);
+            const timerEl = document.getElementById("timer-display");
+            timerEl.innerText = `⏱️ ${formatTime(totalTimeLeft)}`;
+            timerInterval = setInterval(() => {
+                if (isFrozen) return;
+                totalTimeLeft--;
+                timerEl.innerText = `⏱️ ${formatTime(totalTimeLeft)}`;
+                if (totalTimeLeft <= 60) timerEl.classList.add("danger");
+                if (totalTimeLeft <= 0) { clearInterval(timerInterval); finishQuiz(true); }
+            }, 1000);
+        }
+
+        function use5050() {
+            if (used5050 || isAnswered) return;
+            used5050 = true; document.getElementById("btn-5050").disabled = true;
+            const wrong = shuffleArray([0, 1, 2, 3].filter(i => i !== quizQuestions[currentQ].ans)).slice(0, 2);
+            const btns = document.querySelectorAll(".option-btn");
+            wrong.forEach(i => btns[i].classList.add("hidden-opt"));
+        }
+
+        function useFreeze() {
+            if (usedFreeze) return;
+            usedFreeze = true; isFrozen = true; document.getElementById("btn-freeze").disabled = true;
+            const timerEl = document.getElementById("timer-display");
+            timerEl.classList.add("frozen"); timerEl.innerText = "❄️ مجمد";
+            clearTimeout(freezeTimeout);
+            freezeTimeout = setTimeout(() => { isFrozen = false; timerEl.classList.remove("frozen"); timerEl.innerText = `⏱️ ${formatTime(totalTimeLeft)}`; }, 60000);
+        }
+
+        function useDouble() {
+            if (usedDouble || isAnswered) return;
+            usedDouble = true; isDoubleActive = true;
+            document.getElementById("btn-double").disabled = true;
+            document.getElementById("btn-double").classList.add("active-double");
+        }
+
+        function loadQuestion() {
+            isAnswered = false; isDoubleActive = false;
+            document.getElementById("btn-double").classList.remove("active-double");
+            if (subjectsData[currentSubjectKey].hasCalc) calcClear();
+
+            const letters = getLetters(), qObj = quizQuestions[currentQ];
+            document.getElementById("q-counter").innerText = `${currentQ + 1}/${quizQuestions.length}`;
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("progress-fill").style.width = `${(currentQ / quizQuestions.length) * 100}%`;
+            document.getElementById("question-text").innerHTML = `${currentQ + 1}. ${qObj.q}`;
+            document.getElementById("feedback-banner").style.display = "none";
+            document.getElementById("btn-next").style.display = "none";
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${opt}</span>`;
+                btn.onclick = () => handleAnswer(idx, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIdx, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            const letters = getLetters(), qObj = quizQuestions[currentQ];
+            document.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
+            const feedback = document.getElementById("feedback-banner");
+            feedback.style.display = "block";
+
+            if (selectedIdx === qObj.ans) {
+                selectedBtn.classList.add("correct");
+                score += isDoubleActive ? 20 : 10;
+                correctCount++;
+                playSound('correct');
+                feedback.style.background = "rgba(16, 185, 129, 0.15)"; feedback.style.color = "#10b981";
+                feedback.innerText = isDoubleActive ? "⚡ ضربة معلم ناجحة! +20 نقطة" : "✅ إجابة صحيحة! +10 نقاط";
+            } else {
+                selectedBtn.classList.add("wrong");
+                document.querySelectorAll(".option-btn")[qObj.ans].classList.add("correct");
+                playSound('wrong');
+                userMistakes.push({ qNumber: currentQ + 1, questionHtml: qObj.q, userAnswerHtml: qObj.options[selectedIdx], correctAnswerHtml: qObj.options[qObj.ans], explanationHtml: qObj.explanation });
+                if (isDoubleActive) score = Math.max(0, score - 5);
+                feedback.style.background = "rgba(239, 68, 68, 0.15)"; feedback.style.color = "#f87171";
+                feedback.innerText = `❌ إجابة غير صحيحة! الصواب (${letters[qObj.ans]})`;
+            }
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("btn-next").style.display = "block";
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizQuestions.length && currentQ % 3 === 0) openQuizWheel();
+            else if (currentQ < quizQuestions.length) loadQuestion();
+            else finishQuiz(false);
+        }
+
+        function renderMistakesReview() {
+            const box = document.getElementById("mistakes-review-box"), isEn = subjectsData[currentSubjectKey].isEnglish;
+            if (userMistakes.length === 0) { box.innerHTML = `<div class="mistakes-header all-correct">🌟 ممتاز! جميع إجاباتك صحيحة!</div>`; return; }
+            let html = `<div class="mistakes-header">📋 مراجعة الأخطاء (${userMistakes.length}):</div><div class="mistakes-list">`;
+            userMistakes.forEach(m => {
+                html += `<div class="mistake-card"><div class="mistake-q ${isEn ? 'en-mode' : ''}">س${m.qNumber}: ${m.questionHtml}</div><div class="mistake-user">❌ إجابتك: ${m.userAnswerHtml}</div><div class="mistake-correct">✅ الصواب: ${m.correctAnswerHtml}</div><div class="mistake-steps">💡 ${m.explanationHtml}</div></div>`;
+            });
+            box.innerHTML = html + `</div>`;
+        }
+
+        function finishQuiz(isTimeOut) {
+            clearInterval(timerInterval); clearTimeout(freezeTimeout);
+            document.getElementById("calculator-modal").style.display = "none";
+            playSound('win');
+            const subData = subjectsData[currentSubjectKey], timeBonus = isTimeOut ? 0 : Math.floor(totalTimeLeft / 30);
+            score += timeBonus;
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "block";
+            document.getElementById("cert-game-title").innerText = `🏆 تحدي الفرق الكبير - ${subData.title}`;
+            document.getElementById("cert-sub-title").innerText = subData.certSub;
+            document.getElementById("cert-team-name").innerText = `فريق: ${teamName}`;
+            document.getElementById("cert-team-members").innerText = `الأعضاء: ${teamMembers}`;
+            document.getElementById("final-score-val").innerText = `${score} نقطة`;
+            document.getElementById("stats-summary").innerText = `صحيحة: ${correctCount}/${quizQuestions.length} | بونص الوقت: +${timeBonus}`;
+            renderMistakesReview();
+            if (correctCount / quizQuestions.length >= 0.5) confetti({ particleCount: 90, spread: 75 });
+            setTimeout(prepareCardImageInBackground, 400);
+        }
+
+        function backToHome() {
+            clearInterval(timerInterval); clearTimeout(freezeTimeout);
+            document.getElementById("end-screen").style.display = "none";
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("start-screen").classList.remove("hidden");
+            document.getElementById("share-hint").innerText = "";
+        }
+
+        async function prepareCardImageInBackground() {
+            try {
+                const canvas = await html2canvas(document.getElementById("export-card"), { scale: 2.5, useCORS: true, backgroundColor: "#0f172a" });
+                preGeneratedDataUrl = canvas.toDataURL("image/png");
+                canvas.toBlob(blob => { if (blob) preGeneratedImageFile = new File([blob], `فريق_${teamName}.png`, { type: "image/png" }); }, "image/png");
+            } catch (e) {}
+        }
+
+        async function handleSmartShare() {
+            if (!preGeneratedImageFile || !preGeneratedDataUrl) await prepareCardImageInBackground();
+            if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.share && preGeneratedImageFile) {
+                try { await navigator.share({ files: [preGeneratedImageFile], title: "نتيجة تحدي الفرق" }); return; } catch (e) {}
+            }
+            downloadResultImage();
+            document.getElementById("share-hint").innerText = "✅ تم حفظ بطاقة النتيجة كصورة.";
+        }
+
+        function downloadResultImage() {
+            if (!preGeneratedDataUrl) return;
+            const a = document.createElement("a"); a.download = `فريق_${teamName}.png`; a.href = preGeneratedDataUrl;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }
+
+        let calcTokens = [{ type: 'num', val: '0' }];
+        let activeTokenIdx = 0;
+        let activeFracField = 'num';
+        let lastCalcValue = 0;
+        let showAsFraction = false;
+
+        function toggleCalculator() {
+            const modal = document.getElementById("calculator-modal");
+            const show = modal.style.display !== "block";
+            modal.style.display = show ? "block" : "none";
+            if (show) calcRender();
+        }
+
+        function calcRender() {
+            const box = document.getElementById("calc-expr-visual");
+            box.innerHTML = "";
+            calcTokens.forEach((tok, idx) => {
+                const isActive = idx === activeTokenIdx;
+                if (tok.type === 'frac') {
+                    const wrap = document.createElement("span");
+                    wrap.className = "calc-frac-inline" + (isActive ? " active-tok" : "");
+                    const nEl = document.createElement("span");
+                    nEl.className = "n";
+                    nEl.innerText = tok.num || "□";
+                    nEl.style.color = (isActive && activeFracField === 'num') ? "#fbbf24" : "inherit";
+                    const dEl = document.createElement("span");
+                    dEl.className = "d";
+                    dEl.innerText = tok.den || "□";
+                    dEl.style.color = (isActive && activeFracField === 'den') ? "#fbbf24" : "inherit";
+                    nEl.onclick = (e) => { e.stopPropagation(); activeTokenIdx = idx; activeFracField = 'num'; calcRender(); };
+                    dEl.onclick = (e) => { e.stopPropagation(); activeTokenIdx = idx; activeFracField = 'den'; calcRender(); };
+                    wrap.appendChild(nEl);
+                    wrap.appendChild(dEl);
+                    box.appendChild(wrap);
+                } else {
+                    const el = document.createElement("span");
+                    el.className = "calc-tok" + (isActive ? " active-tok" : "");
+                    el.innerText = tok.val === '*' ? '×' : tok.val === '/' ? '÷' : tok.val;
+                    el.onclick = () => { activeTokenIdx = idx; calcRender(); };
+                    box.appendChild(el);
+                }
+            });
+        }
+
+        function calcClear() {
+            calcTokens = [{ type: 'num', val: '0' }];
+            activeTokenIdx = 0;
+            activeFracField = 'num';
+            lastCalcValue = 0;
+            showAsFraction = false;
+            document.getElementById("calc-history").innerText = "";
+            document.getElementById("calc-result-line").innerText = "0";
+            calcRender();
+        }
+
+        function calcInsertFraction() {
+            const cur = calcTokens[activeTokenIdx];
+            const newFrac = { type: 'frac', num: '', den: '' };
+            if (cur && cur.type === 'num' && cur.val === '0' && calcTokens.length === 1) {
+                calcTokens = [newFrac];
+                activeTokenIdx = 0;
+            } else {
+                calcTokens.splice(activeTokenIdx + 1, 0, newFrac);
+                activeTokenIdx++;
+            }
+            activeFracField = 'num';
+            calcRender();
+        }
+
+        function calcAddDigit(d) {
+            const cur = calcTokens[activeTokenIdx];
+            if (cur && cur.type === 'frac') {
+                if (activeFracField === 'num') {
+                    if (d === '.' && cur.num.includes('.')) return;
+                    cur.num += d;
+                } else {
+                    if (d === '.' && cur.den.includes('.')) return;
+                    cur.den += d;
+                }
+            } else if (cur && cur.type === 'num') {
+                if (d === '.' && cur.val.includes('.')) return;
+                cur.val = cur.val === '0' && d !== '.' ? d : cur.val + d;
+            } else {
+                calcTokens.splice(activeTokenIdx + 1, 0, { type: 'num', val: d });
+                activeTokenIdx++;
+            }
+            calcRender();
+        }
+
+        function calcAddToken(op) {
+            calcTokens.splice(activeTokenIdx + 1, 0, { type: 'op', val: op });
+            activeTokenIdx++;
+            calcRender();
+        }
+
+        function calcToggleSign() {
+            const cur = calcTokens[activeTokenIdx];
+            if (!cur) return;
+            if (cur.type === 'frac') {
+                cur.num = cur.num.startsWith('-') ? cur.num.slice(1) : '-' + cur.num;
+            } else if (cur.type === 'num' && cur.val !== '0') {
+                cur.val = cur.val.startsWith('-') ? cur.val.slice(1) : '-' + cur.val;
+            }
+            calcRender();
+        }
+
+        function calcBackspace() {
+            const cur = calcTokens[activeTokenIdx];
+            if (cur && cur.type === 'frac') {
+                if (activeFracField === 'den' && cur.den.length > 0) cur.den = cur.den.slice(0, -1);
+                else if (cur.num.length > 0) cur.num = cur.num.slice(0, -1);
+                else {
+                    calcTokens.splice(activeTokenIdx, 1);
+                    activeTokenIdx = Math.max(0, activeTokenIdx - 1);
+                }
+            } else if (cur && cur.type === 'num' && cur.val.length > 1) {
+                cur.val = cur.val.slice(0, -1);
+            } else if (calcTokens.length > 1) {
+                calcTokens.splice(activeTokenIdx, 1);
+                activeTokenIdx = Math.max(0, activeTokenIdx - 1);
+            } else {
+                calcTokens = [{ type: 'num', val: '0' }];
+            }
+            calcRender();
+        }
+
+        function gcd(a, b) {
+            a = Math.abs(Math.round(a));
+            b = Math.abs(Math.round(b));
+            while (b) { [a, b] = [b, a % b]; }
+            return a || 1;
+        }
+
+        function toSimpleFraction(val) {
+            if (Number.isInteger(val)) return String(val);
+            const sign = val < 0 ? '-' : '';
+            const absV = Math.abs(val);
+            let h1 = 1, h2 = 0, k1 = 0, k2 = 1, b = absV;
+            for (let i = 0; i < 25; i++) {
+                const a = Math.floor(b);
+                [h1, h2] = [a * h1 + h2, h1];
+                [k1, k2] = [a * k1 + k2, k1];
+                if (Math.abs(absV - h1 / k1) < 1e-8) break;
+                b = 1 / (b - a);
+            }
+            if (k1 > 1 && k1 <= 10000) {
+                const g = gcd(h1, k1);
+                return `${sign}${h1 / g}/${k1 / g}`;
+            }
+            return String(Number(val.toFixed(6)));
+        }
+
+        function calcEvaluate() {
+            try {
+                const expr = calcTokens.map(t => {
+                    if (t.type === 'frac') {
+                        const n = Number(t.num || 0);
+                        const d = Number(t.den || 1);
+                        if (d === 0) throw new Error("DIV0");
+                        return `(${n}/${d})`;
+                    }
+                    return t.val === '%' ? '/100' : t.val;
+                }).join('');
+                const res = Function('"use strict";return (' + expr + ')')();
+                if (typeof res !== 'number' || !isFinite(res) || isNaN(res)) throw new Error("ERR");
+                lastCalcValue = Number(res.toFixed(8));
+                showAsFraction = !Number.isInteger(lastCalcValue);
+                document.getElementById("calc-history").innerText = expr + " =";
+                document.getElementById("calc-result-line").innerText = showAsFraction
+                    ? toSimpleFraction(lastCalcValue)
+                    : String(lastCalcValue);
+            } catch (e) {
+                document.getElementById("calc-result-line").innerText = "خطأ";
+            }
+        }
+
+        function calcToggleSD() {
+            showAsFraction = !showAsFraction;
+            document.getElementById("calc-result-line").innerText = showAsFraction
+                ? toSimpleFraction(lastCalcValue)
+                : String(lastCalcValue);
+        }
+
+        (function enableCalcDrag() {
+            const modal = document.getElementById("calculator-modal");
+            const header = document.getElementById("calc-drag-header");
+            let isDragging = false, offsetX = 0, offsetY = 0;
+
+            const startDrag = (clientX, clientY) => {
+                isDragging = true;
+                const rect = modal.getBoundingClientRect();
+                modal.style.transform = "none";
+                modal.style.bottom = "auto";
+                modal.style.left = rect.left + "px";
+                modal.style.top = rect.top + "px";
+                offsetX = clientX - rect.left;
+                offsetY = clientY - rect.top;
+            };
+
+            const onDrag = (clientX, clientY) => {
+                if (!isDragging) return;
+                modal.style.left = Math.max(4, Math.min(window.innerWidth - modal.offsetWidth - 4, clientX - offsetX)) + "px";
+                modal.style.top = Math.max(4, Math.min(window.innerHeight - modal.offsetHeight - 4, clientY - offsetY)) + "px";
+            };
+
+            header.addEventListener("mousedown", e => startDrag(e.clientX, e.clientY));
+            window.addEventListener("mousemove", e => onDrag(e.clientX, e.clientY));
+            window.addEventListener("mouseup", () => isDragging = false);
+
+            header.addEventListener("touchstart", e => {
+                const t = e.touches[0];
+                startDrag(t.clientX, t.clientY);
+            }, { passive: true });
+            window.addEventListener("touchmove", e => {
+                if (!isDragging) return;
+                const t = e.touches[0];
+                onDrag(t.clientX, t.clientY);
+            }, { passive: true });
+            window.addEventListener("touchend", () => isDragging = false);
+        })();
+
+        window.onload = () => {
+            setTheme('dark');
+            selectSubject('math');
+            calcRender();
+            drawQuizWheel();
+            document.body.addEventListener('click', () => getAudioContext(), { once: true });
+        };
+    </script>
+</body>
+</html>
